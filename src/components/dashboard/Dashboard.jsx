@@ -18,6 +18,8 @@ import MyProjectsView from "../projects/MyProjectsView";
 import SettingsView from "./SettingsView";
 import StatCard from "./StatCard";
 import RecentProjectCard from "./RecentProjectCard";
+import TasksView from "./TasksView";
+import NotesView from "./NotesView";
 
 const taskData = [
   { id: 1, name: "Update design tokens", due: "Oct 24, 2023", priority: "High", priorityColor: "bg-red-500/10 text-red-500", status: "pending" },
@@ -29,13 +31,12 @@ const taskData = [
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const currentUser = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
-  const { projects } = useSelector((state) => state.projects);
+  const { projects, loading: projectsLoading } = useSelector((state) => state.projects);
 
   useEffect(() => {
     dispatch(fetchProjects());
@@ -104,7 +105,11 @@ const Dashboard = () => {
           className="p-4 sm:p-6 md:p-12 space-y-10 max-w-[1600px] mx-auto animate-fade-in-up shadow-inner dark:shadow-black/20"
         >
           {activeTab === "Dashboard" ? (
-            <MainDashboardView onSeeAllProjects={() => setActiveTab("My Projects")} currentUser={currentUser} projects={projects} />
+            projectsLoading ? (
+              <DashboardSkeleton />
+            ) : (
+              <MainDashboardView onSeeAllProjects={() => setActiveTab("My Projects")} currentUser={currentUser} projects={projects} />
+            )
           ) : activeTab === "My Projects" ? (
             <MyProjectsView />
           ) : activeTab === "Roles & Permissions" ? (
@@ -115,6 +120,10 @@ const Dashboard = () => {
             <TeamMembersView />
           ) : activeTab === "Settings" ? (
             <SettingsView />
+          ) : activeTab === "Tasks" ? (
+            <TasksView />
+          ) : activeTab === "Notes" ? (
+            <NotesView />
           ) : (
             <div className="flex flex-col items-center justify-center py-20 text-gray-400">
               <span className="material-symbols-outlined text-6xl mb-4 animate-float">construction</span>
@@ -124,6 +133,91 @@ const Dashboard = () => {
           )}
         </div>
       </main>
+    </div>
+  );
+};
+
+const DashboardSkeleton = () => {
+  return (
+    <div className="space-y-10">
+      {/* Welcome Header Skeleton */}
+      <div className="space-y-4">
+        <div className="h-10 w-64 skeleton rounded-xl"></div>
+        <div className="h-14 w-80 skeleton rounded-2xl"></div>
+      </div>
+
+      {/* Stats Cards Row Skeleton */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[...Array(4)].map((_, i) => (
+          <div key={i} className="glass-card p-6 rounded-[32px] space-y-4 h-[140px] border border-gray-200 dark:border-white/10">
+            <div className="flex justify-between items-start">
+              <div className="h-4 w-24 skeleton rounded-lg"></div>
+              <div className="w-10 h-10 skeleton rounded-2xl"></div>
+            </div>
+            <div className="h-8 w-16 skeleton rounded-xl"></div>
+            <div className="h-4 w-32 skeleton rounded-lg mt-2"></div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-10">
+        <div className="xl:col-span-2 space-y-10">
+          <section>
+             <div className="flex justify-between items-center mb-6">
+               <div className="h-6 w-40 skeleton rounded-lg"></div>
+               <div className="h-4 w-24 skeleton rounded-lg"></div>
+             </div>
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+               {[...Array(3)].map((_, i) => (
+                 <div key={i} className="glass-card p-6 rounded-[32px] space-y-4 h-[180px] border border-gray-200 dark:border-white/10">
+                   <div className="flex justify-between items-start">
+                     <div className="w-12 h-12 skeleton rounded-2xl"></div>
+                     <div className="h-5 w-16 skeleton rounded-lg"></div>
+                   </div>
+                   <div className="space-y-3 mt-4">
+                     <div className="h-5 w-3/4 skeleton rounded-lg"></div>
+                     <div className="h-4 w-full skeleton rounded-lg"></div>
+                   </div>
+                 </div>
+               ))}
+             </div>
+          </section>
+          
+          <section className="glass-card p-8 rounded-[32px] space-y-6 border border-gray-200 dark:border-white/10">
+            <div className="flex justify-between items-center">
+              <div className="space-y-3">
+                <div className="h-6 w-32 skeleton rounded-lg"></div>
+                <div className="h-4 w-64 skeleton rounded-lg"></div>
+              </div>
+            </div>
+            <div className="h-48 skeleton rounded-t-lg mt-4"></div>
+          </section>
+        </div>
+
+        <div className="space-y-10">
+          <section className="glass-card p-8 rounded-[32px] space-y-6 h-[400px] border border-gray-200 dark:border-white/10">
+            <div className="flex justify-between items-center">
+              <div className="h-6 w-32 skeleton rounded-lg"></div>
+            </div>
+            <div className="space-y-6 mt-6">
+              <div className="h-4 w-full skeleton rounded-lg"></div>
+              {[...Array(4)].map((_, i) => (
+                 <div key={i} className="flex justify-between items-center space-x-4">
+                    <div className="space-y-2 flex-1">
+                      <div className="h-4 w-3/4 skeleton rounded-lg"></div>
+                      <div className="h-3 w-1/2 skeleton rounded-lg"></div>
+                    </div>
+                    <div className="h-6 w-16 skeleton rounded-lg"></div>
+                    <div className="w-5 h-5 rounded-full skeleton"></div>
+                 </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="skeleton rounded-[32px] p-8 h-[240px]">
+          </section>
+        </div>
+      </div>
     </div>
   );
 };
