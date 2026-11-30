@@ -5,7 +5,11 @@ import { useSelector } from 'react-redux'
 const ProtectedRoute = ({children}) => {
     const { isAuthenticated, authChecked } = useSelector((state) => state.auth);
     const location = useLocation();
- 
+
+    if (isAuthenticated) {
+        return children;
+    }
+
     if (!authChecked) {
         // If we are navigating to dashboard, show a full-page layout skeleton
         if (location.pathname.startsWith('/dashboard')) {
@@ -69,7 +73,7 @@ const ProtectedRoute = ({children}) => {
         );
     }
 
-    return isAuthenticated ? children : <Navigate to="/login"/>
+    return isAuthenticated ? children : <Navigate to="/login" replace />
 }
 
 export default ProtectedRoute

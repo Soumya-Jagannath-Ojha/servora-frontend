@@ -70,6 +70,14 @@ const Signup = () => {
       case "state":
         if (!value) error = "Please select a state";
         break;
+      case "phoneNumber":
+        if (value && value.trim()) {
+          const digitsOnly = value.replace(/\D/g, "");
+          if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+            error = "Please enter a valid phone number (7-15 digits)";
+          }
+        }
+        break;
       default:
         break;
     }
@@ -93,6 +101,13 @@ const Signup = () => {
 
     if (name === "country") {
       setFormdata({ ...formdata, country: value, state: "" });
+    } else if (name === "phoneNumber") {
+      // Strip all characters except digits, spaces, hyphens, parentheses, and leading plus
+      let cleaned = value.replace(/[^0-9+\-() ]/g, "");
+      if (cleaned.indexOf("+") > 0) {
+        cleaned = cleaned[0] === "+" ? "+" + cleaned.slice(1).replace(/\+/g, "") : cleaned.replace(/\+/g, "");
+      }
+      setFormdata({ ...formdata, phoneNumber: cleaned });
     } else {
       setFormdata({ ...formdata, [name]: value })
     }
@@ -103,7 +118,7 @@ const Signup = () => {
       const newErrors = {};
       const fieldsToValidate = isInvited
         ? ["email", "fullName", "password"]
-        : ["email", "fullName", "password", "organizationName", "country", "state"];
+        : ["email", "fullName", "password", "organizationName", "country", "state", "phoneNumber"];
 
       fieldsToValidate.forEach(field => {
         const error = validateField(field, formdata[field]);
@@ -277,12 +292,44 @@ const Signup = () => {
                     <label className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-1">Phone number (Optional)</label>
                     <input
                       type="tel"
+                      inputMode="tel"
                       name="phoneNumber"
                       placeholder="+1 234 567 890"
                       value={formdata.phoneNumber}
-                      className="w-full rounded-xl px-4 py-3 border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                      className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${
+                        errors.phoneNumber
+                          ? 'border-red-500 focus:ring-red-500/20'
+                          : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
+                      }`}
                       onChange={handlchange}
+                      onKeyDown={(e) => {
+                        // Allow navigation, delete, backspace, and copy-paste shortcuts
+                        if (
+                          ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight", "Enter", "Escape"].includes(e.key) ||
+                          e.ctrlKey ||
+                          e.metaKey
+                        ) {
+                          return;
+                        }
+                        // Block any non-phone character from being entered
+                        if (!/[\d+\-() ]/.test(e.key)) {
+                          e.preventDefault();
+                        }
+                      }}
+                      onPaste={(e) => {
+                        e.preventDefault();
+                        const pasted = e.clipboardData.getData("text");
+                        let cleaned = pasted.replace(/[^0-9+\-() ]/g, "");
+                        if (cleaned.indexOf("+") > 0) {
+                          cleaned = cleaned[0] === "+" ? "+" + cleaned.slice(1).replace(/\+/g, "") : cleaned.replace(/\+/g, "");
+                        }
+                        setFormdata((prev) => ({
+                          ...prev,
+                          phoneNumber: (prev.phoneNumber + cleaned).slice(0, 20),
+                        }));
+                      }}
                     />
+                    {errors.phoneNumber && <p className="text-xs text-red-500 ml-1">{errors.phoneNumber}</p>}
                   </div>
                 </>
               )}

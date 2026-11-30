@@ -22,7 +22,7 @@ const sizeConfig = {
   },
   lg: {
     container: "w-14 h-14 rounded-2xl p-2",
-    tile: "w-4.5 h-4.5 rounded-md",
+    tile: "w-[18px] h-[18px] rounded-[5px]",
     gap: "gap-1",
     text: "text-2xl font-black tracking-tight",
   },

@@ -43,7 +43,7 @@ const Header = ({ toggleSidebar, isDark, toggleTheme, handleLogout }) => {
   const userAvatar = currentUser?.avatar?.url || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80";
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#0b0a19]/80 backdrop-blur-xl border-b border-gray-100 dark:border-white/5 h-20 flex justify-between items-center px-6 md:px-12 transition-colors duration-700">
+    <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#0b0a19]/80 backdrop-blur-xl border-b border-gray-100 dark:border-white/5 h-20 flex justify-between items-center px-6 md:px-12 transition-colors duration-300">
 
       <div className="flex items-center gap-4 flex-1">
         <button onClick={toggleSidebar} className="lg:hidden w-10 h-10 flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 rounded-xl transition-all duration-300">

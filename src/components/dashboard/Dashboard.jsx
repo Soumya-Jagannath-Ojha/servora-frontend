@@ -39,6 +39,10 @@ const Dashboard = () => {
   const { projects, loading: projectsLoading } = useSelector((state) => state.projects);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
     dispatch(fetchProjects());
   }, [dispatch]);
 
@@ -79,7 +83,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-dark)] text-gray-900 dark:text-white font-geist transition-all duration-700 ease-in-out overflow-x-hidden">
+    <div className="flex min-h-screen bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-dark)] text-gray-900 dark:text-white font-geist transition-colors duration-300 overflow-x-clip">
 
       {/* Sidebar Navigation */}
       <Sidebar
@@ -90,7 +94,7 @@ const Dashboard = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 min-h-screen transition-all duration-700 lg:ml-72">
+      <main className="flex-1 min-w-0 min-h-screen transition-[margin] duration-300 lg:ml-72">
         {/* Top App Bar */}
         <Header
           toggleSidebar={toggleSidebar}

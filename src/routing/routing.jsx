@@ -4,6 +4,7 @@ import Login from "../components/login/Login";
 import Signup from "../components/signup/Signup";
 import Dashboard from "../components/dashboard/Dashboard";
 import ProtectedRoute from "../privateRouting/ProtectedRoute";
+import PublicRoute from "../privateRouting/PublicRoute";
 import Root from "../components/layout/Root";
 import VerifyEmail from "../components/signup/VerifyEmail";
 import CheckEmail from "../components/signup/CheckEmail";
@@ -26,15 +27,27 @@ export const paths = createBrowserRouter([
         children: [
             {
                 path: "/",
-                element: <Home/>,
+                element: (
+                    <PublicRoute>
+                        <Home/>
+                    </PublicRoute>
+                ),
             },
             {
                 path: "/login",
-                element: <Login/>,
+                element: (
+                    <PublicRoute>
+                        <Login/>
+                    </PublicRoute>
+                ),
             },
             {
                 path: "/signup",
-                element: <Signup/>,
+                element: (
+                    <PublicRoute>
+                        <Signup/>
+                    </PublicRoute>
+                ),
             },
             {
                 path: "/solutions",
