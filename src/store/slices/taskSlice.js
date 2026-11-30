@@ -7,7 +7,7 @@ export const fetchTasks = createAsyncThunk(
   "tasks/fetchTasks",
   async (projectId, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${apiUrl}/api/v1/tasks/${projectId}`, {
+      const response = await axios.get(`${apiUrl}/api/v1/projects/${projectId}/tasks`, {
         withCredentials: true,
       });
       return response.data?.data || [];
@@ -24,7 +24,7 @@ export const createTask = createAsyncThunk(
   "tasks/createTask",
   async ({ projectId, taskData }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${apiUrl}/api/v1/tasks/${projectId}`, taskData, {
+      const response = await axios.post(`${apiUrl}/api/v1/projects/${projectId}/tasks`, taskData, {
         withCredentials: true,
       });
       return response.data?.data;
@@ -41,7 +41,7 @@ export const fetchTaskDetails = createAsyncThunk(
   "tasks/fetchTaskDetails",
   async ({ projectId, taskId }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${apiUrl}/api/v1/tasks/${projectId}/t/${taskId}`, {
+      const response = await axios.get(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}`, {
         withCredentials: true,
       });
       return response.data?.data;
@@ -58,7 +58,7 @@ export const updateTask = createAsyncThunk(
   "tasks/updateTask",
   async ({ projectId, taskId, taskData }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${apiUrl}/api/v1/tasks/${projectId}/t/${taskId}`, taskData, {
+      const response = await axios.put(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}`, taskData, {
         withCredentials: true,
       });
       return response.data?.data;
@@ -75,7 +75,7 @@ export const deleteTask = createAsyncThunk(
   "tasks/deleteTask",
   async ({ projectId, taskId }, { rejectWithValue }) => {
     try {
-      await axios.delete(`${apiUrl}/api/v1/tasks/${projectId}/t/${taskId}`, {
+      await axios.delete(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}`, {
         withCredentials: true,
       });
       return taskId; // return id to remove from state
@@ -92,7 +92,7 @@ export const assignMember = createAsyncThunk(
   "tasks/assignMember",
   async ({ projectId, taskId, userId }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${apiUrl}/api/v1/tasks/${projectId}/t/${taskId}/assign`, { userId }, {
+      const response = await axios.post(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}/assign`, { userId }, {
         withCredentials: true,
       });
       return { taskId, data: response.data?.data };
@@ -109,7 +109,7 @@ export const removeMember = createAsyncThunk(
   "tasks/removeMember",
   async ({ projectId, taskId, userId }, { rejectWithValue }) => {
     try {
-      const response = await axios.delete(`${apiUrl}/api/v1/tasks/${projectId}/t/${taskId}/assign`, {
+      const response = await axios.delete(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}/assign`, {
         data: { userId },
         withCredentials: true,
       });
@@ -127,7 +127,7 @@ export const fetchSubtasks = createAsyncThunk(
   "tasks/fetchSubtasks",
   async ({ projectId, taskId }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${apiUrl}/api/v1/tasks/${projectId}/t/${taskId}/subtasks`, {
+      const response = await axios.get(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}/subtasks`, {
         withCredentials: true,
       });
       return { taskId, subtasks: response.data?.data || [] };
@@ -144,7 +144,7 @@ export const createSubtask = createAsyncThunk(
   "tasks/createSubtask",
   async ({ projectId, taskId, subtaskData }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${apiUrl}/api/v1/tasks/${projectId}/t/${taskId}/subtasks`, subtaskData, {
+      const response = await axios.post(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}/subtasks`, subtaskData, {
         withCredentials: true,
       });
       return { taskId, subtask: response.data?.data };
@@ -161,7 +161,7 @@ export const updateSubtask = createAsyncThunk(
   "tasks/updateSubtask",
   async ({ projectId, subTaskId, subtaskData }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${apiUrl}/api/v1/tasks/${projectId}/st/${subTaskId}`, subtaskData, {
+      const response = await axios.put(`${apiUrl}/api/v1/projects/${projectId}/tasks/st/${subTaskId}`, subtaskData, {
         withCredentials: true,
       });
       return response.data?.data;
@@ -178,7 +178,7 @@ export const deleteSubtask = createAsyncThunk(
   "tasks/deleteSubtask",
   async ({ projectId, subTaskId, taskId }, { rejectWithValue }) => {
     try {
-      await axios.delete(`${apiUrl}/api/v1/tasks/${projectId}/st/${subTaskId}`, {
+      await axios.delete(`${apiUrl}/api/v1/projects/${projectId}/tasks/st/${subTaskId}`, {
         withCredentials: true,
       });
       return { taskId, subTaskId };

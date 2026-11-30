@@ -15,7 +15,7 @@ const avatarUrls = [
 const MyProjectsView = () => {
   const dispatch = useDispatch();
   const { projects = [], loading = false } = useSelector((state) => state.projects || {});
-  
+
   const [viewType, setViewType] = useState("grid"); // "grid" or "list"
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -30,13 +30,13 @@ const MyProjectsView = () => {
     const p = item.project || item;
     const isCompleted = p.status === "Completed";
     const isOnHold = p.status === "On Hold";
-    
+
     const count = p.members || 1;
     const membersList = Array.from({ length: Math.min(count, 3) }, (_, idx) => ({
       id: idx,
       avatar: avatarUrls[idx % avatarUrls.length]
     }));
-    
+
     return {
       id: p._id,
       name: p.name,
@@ -65,7 +65,7 @@ const MyProjectsView = () => {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-gray-400">
         <div className="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
-        <p className="mt-4 text-xs font-bold uppercase tracking-widest animate-pulse">Loading Projects...</p>
+        <p className="mt-4 text-xs font-semibold uppercase tracking-widest animate-pulse">Loading Projects...</p>
       </div>
     );
   }
@@ -75,30 +75,28 @@ const MyProjectsView = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center justify-between w-full sm:w-auto">
           <div>
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight">My Projects</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">My Projects</h2>
             <div className="flex items-center gap-2 mt-1">
               <span className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-              <p className="text-[11px] text-gray-500 font-bold">{displayProjects.length} Active Projects</p>
+              <p className="text-[11px] text-gray-500 font-semibold">{displayProjects.length} Active Projects</p>
             </div>
           </div>
           <div className="flex sm:hidden bg-gray-100 dark:bg-white/5 p-1 rounded-xl h-10 items-center">
-            <button 
+            <button
               onClick={() => setViewType("grid")}
-              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "grid" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${viewType === "grid"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-base">grid_view</span>
             </button>
-            <button 
+            <button
               onClick={() => setViewType("list")}
-              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "list" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${viewType === "list"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-base">list</span>
             </button>
@@ -107,16 +105,16 @@ const MyProjectsView = () => {
 
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-start sm:justify-end">
           <div className="grid grid-cols-2 sm:flex gap-3 w-full sm:w-auto">
-            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
+            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
               <span>Status: All</span>
               <span className="material-symbols-outlined text-sm">expand_more</span>
             </button>
-            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
+            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
               <span>Category: All</span>
               <span className="material-symbols-outlined text-sm">expand_more</span>
             </button>
           </div>
-          <button 
+          <button
             onClick={() => {
               setProjectToEdit(null);
               setCreateModalOpen(true);
@@ -127,23 +125,21 @@ const MyProjectsView = () => {
             <span>Create Project</span>
           </button>
           <div className="hidden sm:flex bg-gray-100 dark:bg-white/5 p-1 rounded-xl h-11 items-center">
-            <button 
+            <button
               onClick={() => setViewType("grid")}
-              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "grid" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${viewType === "grid"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-lg">grid_view</span>
             </button>
-            <button 
+            <button
               onClick={() => setViewType("list")}
-              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "list" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${viewType === "list"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-lg">list</span>
             </button>
@@ -153,17 +149,17 @@ const MyProjectsView = () => {
 
       {displayProjects.length > 0 ? (
         viewType === "list" ? (
-          <ProjectsTableView 
-            displayProjects={displayProjects} 
-            onSelectProject={(project) => setSelectedProject(project)} 
+          <ProjectsTableView
+            displayProjects={displayProjects}
+            onSelectProject={(project) => setSelectedProject(project)}
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 animate-fade-in-up">
             {displayProjects.map((project) => (
-              <ProjectCard 
-                key={project.id} 
-                project={project} 
-                onClick={() => setSelectedProject(project)} 
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onClick={() => setSelectedProject(project)}
               />
             ))}
           </div>
@@ -171,26 +167,26 @@ const MyProjectsView = () => {
       ) : (
         <div className="flex flex-col items-center justify-center py-20 text-gray-400 border border-dashed border-gray-100 dark:border-white/5 rounded-3xl">
           <span className="material-symbols-outlined text-6xl mb-4 animate-float">folder_open</span>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">No Projects Found</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">No Projects Found</h2>
           <p className="text-xs text-center max-w-xs mt-1 text-gray-400">Get started by setting up a project in your workspace.</p>
         </div>
       )}
 
       {/* Modular Project Creation Modal */}
-      <CreateProjectModal 
-        isOpen={createModalOpen} 
+      <CreateProjectModal
+        isOpen={createModalOpen}
         onClose={() => {
           setCreateModalOpen(false);
           setProjectToEdit(null);
-        }} 
-        onSubmitSuccess={() => dispatch(fetchProjects())} 
+        }}
+        onSubmitSuccess={() => dispatch(fetchProjects())}
         projectToEdit={projectToEdit}
       />
 
       {/* Project Details Modal */}
-      <ProjectDetailsModal 
-        project={selectedProject} 
-        onClose={() => setSelectedProject(null)} 
+      <ProjectDetailsModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
         onEdit={(proj) => {
           setProjectToEdit(proj);
           setCreateModalOpen(true);

@@ -4,17 +4,17 @@ import { setUser } from "../../store/slices/authSlice";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { 
-  Briefcase, 
-  Key, 
-  ArrowRight, 
-  Loader2, 
-  Plus, 
-  Trash2, 
-  Mail, 
-  FolderPlus, 
-  Users, 
-  Check 
+import {
+  Briefcase,
+  Key,
+  ArrowRight,
+  Loader2,
+  Plus,
+  Trash2,
+  Mail,
+  FolderPlus,
+  Users,
+  Check
 } from "lucide-react";
 
 import { apiUrl } from "../../utils/config";
@@ -46,7 +46,7 @@ const SetupWorkspace = () => {
   const [mode, setMode] = useState("choose"); // choose | create | join
   const [step, setStep] = useState(1); // 1: Create Workspace, 2: Invite Teammates, 3: Create Project
   const [loading, setLoading] = useState(false);
-  
+
   // Create Workspace Form States (Step 1)
   const [workspaceName, setWorkspaceName] = useState("");
   const [workspaceEmail, setWorkspaceEmail] = useState("");
@@ -97,7 +97,7 @@ const SetupWorkspace = () => {
     e.preventDefault();
     const email = currentEmail.trim().toLowerCase();
     if (!email) return;
-    
+
     // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
@@ -149,7 +149,7 @@ const SetupWorkspace = () => {
     if (failCount > 0) {
       toast.error(`Failed to send ${failCount} invitation(s).`);
     }
-    
+
     setStep(3); // Proceed to Step 3
   };
 
@@ -225,37 +225,34 @@ const SetupWorkspace = () => {
         {mode === "create" && (
           <div className="flex justify-between items-center max-w-xs mx-auto mb-8 px-4">
             <div className="flex flex-col items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${
-                step >= 1 ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "bg-gray-200 dark:bg-white/10 text-gray-400"
-              }`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${step >= 1 ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "bg-gray-200 dark:bg-white/10 text-gray-400"
+                }`}>
                 {step > 1 ? <Check size={14} /> : "1"}
               </div>
-              <span className={`text-[10px] font-bold mt-1 uppercase tracking-wider ${step >= 1 ? "text-blue-500" : "text-gray-400"}`}>Workspace</span>
+              <span className={`text-[10px] font-semibold mt-1 uppercase tracking-wider ${step >= 1 ? "text-blue-500" : "text-gray-400"}`}>Workspace</span>
             </div>
             <div className={`flex-1 h-0.5 mx-2 bg-gray-200 dark:bg-white/10 transition-colors ${step > 1 ? "bg-blue-600" : ""}`} />
             <div className="flex flex-col items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${
-                step >= 2 ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "bg-gray-200 dark:bg-white/10 text-gray-400"
-              }`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${step >= 2 ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "bg-gray-200 dark:bg-white/10 text-gray-400"
+                }`}>
                 {step > 2 ? <Check size={14} /> : "2"}
               </div>
-              <span className={`text-[10px] font-bold mt-1 uppercase tracking-wider ${step >= 2 ? "text-blue-500" : "text-gray-400"}`}>Teammates</span>
+              <span className={`text-[10px] font-semibold mt-1 uppercase tracking-wider ${step >= 2 ? "text-blue-500" : "text-gray-400"}`}>Teammates</span>
             </div>
             <div className={`flex-1 h-0.5 mx-2 bg-gray-200 dark:bg-white/10 transition-colors ${step > 2 ? "bg-blue-600" : ""}`} />
             <div className="flex flex-col items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${
-                step >= 3 ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "bg-gray-200 dark:bg-white/10 text-gray-400"
-              }`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${step >= 3 ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "bg-gray-200 dark:bg-white/10 text-gray-400"
+                }`}>
                 3
               </div>
-              <span className={`text-[10px] font-bold mt-1 uppercase tracking-wider ${step >= 3 ? "text-blue-500" : "text-gray-400"}`}>First Project</span>
+              <span className={`text-[10px] font-semibold mt-1 uppercase tracking-wider ${step >= 3 ? "text-blue-500" : "text-gray-400"}`}>First Project</span>
             </div>
           </div>
         )}
 
         {/* Card */}
         <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-gray-100 dark:border-white/5 rounded-[32px] p-8 md:p-10 shadow-2xl space-y-6">
-          
+
           {mode === "choose" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
               {/* Option 1: Create */}
@@ -269,7 +266,7 @@ const SetupWorkspace = () => {
                 <div className="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <Briefcase size={28} />
                 </div>
-                <h3 className="font-bold text-base">Create Workspace</h3>
+                <h3 className="font-semibold text-base">Create Workspace</h3>
                 <p className="text-xs text-gray-400 mt-2">
                   Build a fresh space for your organization, invite members, and configure details.
                 </p>
@@ -283,7 +280,7 @@ const SetupWorkspace = () => {
                 <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <Key size={28} />
                 </div>
-                <h3 className="font-bold text-base">Join with Invite Code</h3>
+                <h3 className="font-semibold text-base">Join with Invite Code</h3>
                 <p className="text-xs text-gray-400 mt-2">
                   Enter a workspace invitation code or join-code provided by your company admin.
                 </p>
@@ -294,11 +291,11 @@ const SetupWorkspace = () => {
           {mode === "create" && step === 1 && (
             <form onSubmit={handleCreateWorkspace} className="space-y-5">
               <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4 mb-2">
-                <h2 className="text-lg font-bold">Step 1: Create New Workspace</h2>
+                <h2 className="text-lg font-semibold">Step 1: Create New Workspace</h2>
                 <button
                   type="button"
                   onClick={() => setMode("choose")}
-                  className="text-xs text-blue-500 font-bold hover:underline"
+                  className="text-xs text-blue-500 font-semibold hover:underline"
                 >
                   Go Back
                 </button>
@@ -312,7 +309,7 @@ const SetupWorkspace = () => {
                   onChange={(e) => setWorkspaceName(e.target.value)}
                   placeholder="e.g. Acme Industries"
                   required
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                 />
               </div>
 
@@ -324,7 +321,7 @@ const SetupWorkspace = () => {
                   onChange={(e) => setWorkspaceEmail(e.target.value)}
                   placeholder="e.g. contact@acme.com"
                   required
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                 />
               </div>
 
@@ -335,7 +332,7 @@ const SetupWorkspace = () => {
                   value={workspaceSlug}
                   onChange={(e) => setWorkspaceSlug(e.target.value)}
                   placeholder="e.g. acme-industries"
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                 />
               </div>
 
@@ -363,13 +360,13 @@ const SetupWorkspace = () => {
             <div className="space-y-5">
               <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4 mb-2">
                 <div>
-                  <h2 className="text-lg font-bold">Step 2: Invite Your Teammates</h2>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider font-bold">Workspace: {workspaceName}</p>
+                  <h2 className="text-lg font-semibold">Step 2: Invite Your Teammates</h2>
+                  <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Workspace: {workspaceName}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="text-xs text-gray-400 font-bold hover:underline hover:text-white"
+                  className="text-xs text-gray-400 font-semibold hover:underline hover:text-white"
                 >
                   Skip for now
                 </button>
@@ -383,7 +380,7 @@ const SetupWorkspace = () => {
                     value={currentEmail}
                     onChange={(e) => setCurrentEmail(e.target.value)}
                     placeholder="teammate@example.com"
-                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl pl-11 pr-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl pl-11 pr-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                   />
                 </div>
                 <button
@@ -403,7 +400,7 @@ const SetupWorkspace = () => {
                     <div key={idx} className="flex justify-between items-center bg-gray-50 dark:bg-white/5 px-4 py-2.5 rounded-xl border border-gray-100 dark:border-white/5">
                       <div className="flex items-center gap-2">
                         <Users size={14} className="text-gray-400" />
-                        <span className="text-xs font-bold">{email}</span>
+                        <span className="text-xs font-semibold">{email}</span>
                       </div>
                       <button
                         type="button"
@@ -418,7 +415,7 @@ const SetupWorkspace = () => {
               ) : (
                 <div className="text-center py-6 border border-dashed border-gray-100 dark:border-white/5 rounded-2xl">
                   <Users size={28} className="mx-auto text-gray-400/50 mb-2" />
-                  <p className="text-xs text-gray-400 font-bold">No teammates added yet.</p>
+                  <p className="text-xs text-gray-400 font-semibold">No teammates added yet.</p>
                   <p className="text-[10px] text-gray-500 mt-1">Add emails above or click next to invite them later.</p>
                 </div>
               )}
@@ -447,8 +444,8 @@ const SetupWorkspace = () => {
             <form onSubmit={handleCreateProject} className="space-y-5">
               <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4 mb-2">
                 <div>
-                  <h2 className="text-lg font-bold">Step 3: Create Your First Project</h2>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider font-bold">Set up a space to track tasks</p>
+                  <h2 className="text-lg font-semibold">Step 3: Create Your First Project</h2>
+                  <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Set up a space to track tasks</p>
                 </div>
                 <button
                   type="button"
@@ -456,7 +453,7 @@ const SetupWorkspace = () => {
                     toast.success("Welcome aboard! Let's explore your dashboard.");
                     navigate("/dashboard");
                   }}
-                  className="text-xs text-gray-400 font-bold hover:underline hover:text-white"
+                  className="text-xs text-gray-400 font-semibold hover:underline hover:text-white"
                 >
                   Skip & Go to Dashboard
                 </button>
@@ -472,7 +469,7 @@ const SetupWorkspace = () => {
                     onChange={(e) => setProjectName(e.target.value)}
                     placeholder="e.g. Website Redesign"
                     required
-                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl pl-11 pr-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl pl-11 pr-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                   />
                 </div>
               </div>
@@ -484,7 +481,7 @@ const SetupWorkspace = () => {
                   onChange={(e) => setProjectDesc(e.target.value)}
                   placeholder="Describe what this project is about..."
                   rows={3}
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500 resize-none"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500 resize-none"
                 />
               </div>
 
@@ -511,11 +508,11 @@ const SetupWorkspace = () => {
           {mode === "join" && (
             <form onSubmit={handleJoinWorkspace} className="space-y-5">
               <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4 mb-2">
-                <h2 className="text-lg font-bold">Join Workspace</h2>
+                <h2 className="text-lg font-semibold">Join Workspace</h2>
                 <button
                   type="button"
                   onClick={() => setMode("choose")}
-                  className="text-xs text-blue-500 font-bold hover:underline"
+                  className="text-xs text-blue-500 font-semibold hover:underline"
                 >
                   Go Back
                 </button>
@@ -529,7 +526,7 @@ const SetupWorkspace = () => {
                   onChange={(e) => setInviteCode(e.target.value)}
                   placeholder="e.g. ACME or A3F2C1B8"
                   required
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500 uppercase"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500 uppercase"
                 />
                 <p className="text-[10px] text-gray-400 mt-1">
                   Ask your workspace administrator for the join code.

@@ -92,15 +92,15 @@ const CompaniesListView = () => {
 
   const handleLogoUpload = async (file, isEdit = false) => {
     if (!file) return;
-    
+
     const formData = new FormData();
     formData.append("logo", file);
-    
+
     const previousPath = isEdit ? editCompanyLogoPath : newCompanyLogoPath;
     if (previousPath) {
       formData.append("previousPath", previousPath);
     }
-    
+
     try {
       toast.loading("Uploading logo...", { id: "logo-upload" });
       const res = await axios.post(`${apiUrl}/api/v1/companies/upload-logo`, formData, {
@@ -109,7 +109,7 @@ const CompaniesListView = () => {
         },
         withCredentials: true
       });
-      
+
       if (res.data?.success) {
         const uploadedUrl = res.data.data.logoUrl;
         const uploadedLocalPath = res.data.data.localPath;
@@ -243,26 +243,26 @@ const CompaniesListView = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight">Registered Companies</h2>
-          <p className="text-xs text-gray-500 font-bold mt-1">Manage and audit all registered workspaces and organizations.</p>
+          <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">Registered Companies</h2>
+          <p className="text-xs text-gray-500 font-semibold mt-1">Manage and audit all registered workspaces and organizations.</p>
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto justify-start sm:justify-end">
           <div className="relative w-full max-w-xs">
             <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
-            <input 
-              type="text" 
+            <input
+              type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               placeholder="Search companies..."
-              className="w-full bg-white dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-2xl pl-12 pr-4 py-2.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500 shadow-sm"
+              className="w-full bg-white dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-2xl pl-12 pr-4 py-2.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500 shadow-sm"
             />
           </div>
           <div className="relative">
             <select
               value={planFilter}
               onChange={(e) => { setPlanFilter(e.target.value); setPage(1); }}
-              className="h-11 pl-4 pr-10 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-2xl text-xs font-bold transition-all dark:text-white cursor-pointer hover:bg-gray-50 dark:hover:bg-white/10 shadow-sm"
+              className="h-11 pl-4 pr-10 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-2xl text-xs font-semibold transition-all dark:text-white cursor-pointer hover:bg-gray-50 dark:hover:bg-white/10 shadow-sm"
             >
               <option value="" className="bg-white dark:bg-[#161432]">All Plans</option>
               <option value="free" className="bg-white dark:bg-[#161432]">Free</option>
@@ -270,7 +270,7 @@ const CompaniesListView = () => {
               <option value="enterprise" className="bg-white dark:bg-[#161432]">Enterprise</option>
             </select>
           </div>
-          <button 
+          <button
             onClick={() => setCreateModalOpen(true)}
             className="h-11 px-4 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase rounded-2xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md shadow-blue-500/20 shrink-0"
           >
@@ -303,34 +303,34 @@ const CompaniesListView = () => {
                   {companies.length > 0 ? (
                     companies.map((c, index) => (
                       <tr key={c._id} className="hover:bg-gray-50/30 dark:hover:bg-white/5 transition-colors">
-                        <td className="px-6 py-4 text-xs font-bold text-gray-500 dark:text-gray-400">
+                        <td className="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400">
                           {(page - 1) * limit + index + 1}
                         </td>
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                             <div className="w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-tr from-blue-500 to-indigo-600 text-white font-black flex items-center justify-center text-sm shadow-md">
+                            <div className="w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-tr from-blue-500 to-indigo-600 text-white font-black flex items-center justify-center text-sm shadow-md">
                               {c.logo?.url ? (
-                                <img 
-                                  src={c.logo.url.startsWith("http") ? c.logo.url : `${apiUrl}${c.logo.url}`} 
-                                  alt="Logo" 
-                                  className="w-full h-full object-cover" 
+                                <img
+                                  src={c.logo.url.startsWith("http") ? c.logo.url : `${apiUrl}${c.logo.url}`}
+                                  alt="Logo"
+                                  className="w-full h-full object-cover"
                                 />
                               ) : (
                                 c.companyName.charAt(0).toUpperCase()
                               )}
                             </div>
                             <div>
-                              <p className="text-xs font-bold text-gray-900 dark:text-white">{c.companyName}</p>
+                              <p className="text-xs font-semibold text-gray-900 dark:text-white">{c.companyName}</p>
                               <p className="text-[10px] text-gray-400 font-medium mt-0.5">{c.companyEmail}</p>
                             </div>
                           </div>
                         </td>
                         <td className="px-6 py-4">
-                          <p className="text-xs font-bold text-gray-700 dark:text-gray-200">{c.code || "N/A"}</p>
+                          <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">{c.code || "N/A"}</p>
                           <p className="text-[10px] text-gray-400 font-medium mt-0.5">{c.slug}</p>
                         </td>
                         <td className="px-6 py-4">
-                          <select 
+                          <select
                             value={c.plan}
                             onChange={(e) => handleUpdatePlan(c._id, e.target.value)}
                             className="bg-gray-100 dark:bg-white/5 border-none rounded-xl text-[10px] font-black uppercase py-1 px-2.5 focus:ring-2 focus:ring-blue-500/20 text-gray-700 dark:text-white cursor-pointer hover:bg-gray-200/50 dark:hover:bg-white/10 transition-colors"
@@ -348,24 +348,24 @@ const CompaniesListView = () => {
                         </td>
                         <td className="px-6 py-4 text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <button 
-                               onClick={() => handleOpenEditModal(c)}
+                            <button
+                              onClick={() => handleOpenEditModal(c)}
                               className="px-3 py-1.5 rounded-xl text-[10px] font-black uppercase bg-blue-500/10 text-blue-500 hover:bg-blue-500/20 transition-all active:scale-95 flex items-center gap-1"
                               title="View & Edit Details"
                             >
                               <span className="material-symbols-outlined text-xs">visibility</span>
                               <span>View / Edit</span>
                             </button>
-                            <button 
+                            <button
                               onClick={() => handleToggleStatus(c._id, c.isActive)}
                               className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase transition-all active:scale-95 ${c.isActive
                                 ? 'bg-amber-500/10 text-amber-500 hover:bg-amber-500/20'
                                 : 'bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20'
-                              }`}
+                                }`}
                             >
                               {c.isActive ? 'Suspend' : 'Activate'}
                             </button>
-                            <button 
+                            <button
                               onClick={() => handleDeleteCompany(c._id)}
                               className="p-2 text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-white/5 rounded-xl transition-all"
                               title="Delete Organization"
@@ -391,18 +391,18 @@ const CompaniesListView = () => {
           {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex justify-between items-center px-2">
-              <p className="text-[10px] font-bold text-gray-400">
+              <p className="text-[10px] font-semibold text-gray-400">
                 Showing Page {page} of {totalPages}
               </p>
               <div className="flex gap-2">
-                <button 
+                <button
                   disabled={page === 1}
                   onClick={() => setPage(p => Math.max(p - 1, 1))}
                   className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-600 dark:text-white disabled:opacity-50 text-[10px] font-black uppercase transition-all"
                 >
                   Prev
                 </button>
-                <button 
+                <button
                   disabled={page === totalPages}
                   onClick={() => setPage(p => Math.min(p + 1, totalPages))}
                   className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-600 dark:text-white disabled:opacity-50 text-[10px] font-black uppercase transition-all"
@@ -420,8 +420,8 @@ const CompaniesListView = () => {
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="w-full max-w-lg bg-white dark:bg-[#121124] rounded-[32px] border border-gray-100 dark:border-white/5 shadow-2xl p-8 space-y-6 max-h-[90vh] flex flex-col animate-scale-in">
             <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4 shrink-0">
-              <h3 className="text-xl font-black text-gray-900 dark:text-white">Register New Company</h3>
-              <button 
+              <h3 className="text-xl font-semibold dark:text-white">Register New Company</h3>
+              <button
                 onClick={() => setCreateModalOpen(false)}
                 className="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-xl transition-all"
               >
@@ -433,36 +433,36 @@ const CompaniesListView = () => {
               <div className="flex-1 overflow-y-auto pr-2 space-y-5 custom-scrollbar min-h-0">
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Company Name</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={newCompanyName}
                     onChange={(e) => setNewCompanyName(e.target.value)}
                     placeholder="e.g. Acme Industries"
                     required
-                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Company Email</label>
-                  <input 
-                    type="email" 
+                  <input
+                    type="email"
                     value={newCompanyEmail}
                     onChange={(e) => setNewCompanyEmail(e.target.value)}
                     placeholder="e.g. contact@acme.com"
                     required
-                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Slug (Optional)</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={newCompanySlug}
                     onChange={(e) => setNewCompanySlug(e.target.value)}
                     placeholder="e.g. acme-industries"
-                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                   />
                 </div>
 
@@ -471,28 +471,28 @@ const CompaniesListView = () => {
                   <div className="flex items-center gap-4">
                     {newCompanyLogoUrl && (
                       <div className="w-12 h-12 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-                        <img 
-                          src={newCompanyLogoUrl.startsWith("http") ? newCompanyLogoUrl : `${apiUrl}${newCompanyLogoUrl}`} 
-                          alt="Preview" 
-                          className="w-full h-full object-cover" 
+                        <img
+                          src={newCompanyLogoUrl.startsWith("http") ? newCompanyLogoUrl : `${apiUrl}${newCompanyLogoUrl}`}
+                          alt="Preview"
+                          className="w-full h-full object-cover"
                         />
                       </div>
                     )}
-                    <input 
-                      type="file" 
+                    <input
+                      type="file"
                       accept="image/*"
                       onChange={(e) => handleLogoUpload(e.target.files[0], false)}
-                      className="w-full text-xs font-bold text-gray-500 dark:text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-blue-500/10 file:text-blue-500 hover:file:bg-blue-500/20 file:cursor-pointer"
+                      className="w-full text-xs font-semibold text-gray-500 dark:text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-blue-500/10 file:text-blue-500 hover:file:bg-blue-500/20 file:cursor-pointer"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Plan</label>
-                  <select 
+                  <select
                     value={newCompanyPlan}
                     onChange={(e) => setNewCompanyPlan(e.target.value)}
-                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                   >
                     <option value="free" className="bg-white dark:bg-[#161432]">Free</option>
                     <option value="pro" className="bg-white dark:bg-[#161432]">Pro</option>
@@ -502,14 +502,14 @@ const CompaniesListView = () => {
               </div>
 
               <div className="flex gap-4 pt-4 mt-4 border-t border-gray-100 dark:border-white/5 shrink-0">
-                <button 
+                <button
                   type="button"
                   onClick={() => setCreateModalOpen(false)}
                   className="flex-1 py-3 bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 font-black rounded-2xl transition-all active:scale-95 text-xs uppercase"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   type="submit"
                   className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl transition-all active:scale-95 text-xs uppercase shadow-lg shadow-blue-500/20"
                 >
@@ -528,10 +528,10 @@ const CompaniesListView = () => {
           <div className="w-full max-w-2xl bg-white dark:bg-[#121124] rounded-[32px] border border-gray-100 dark:border-white/5 shadow-2xl p-8 space-y-6 my-8 max-h-[90vh] flex flex-col animate-scale-in">
             <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4 shrink-0">
               <div>
-                <h3 className="text-xl font-black text-gray-900 dark:text-white">Edit Company Details</h3>
-                <p className="text-[10px] text-gray-400 font-bold mt-0.5">ID: {selectedCompany._id}</p>
+                <h3 className="text-xl font-semibold dark:text-white">Edit Company Details</h3>
+                <p className="text-[10px] text-gray-400 font-semibold mt-0.5">ID: {selectedCompany._id}</p>
               </div>
-              <button 
+              <button
                 onClick={() => setEditModalOpen(false)}
                 className="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-xl transition-all"
               >
@@ -544,81 +544,81 @@ const CompaniesListView = () => {
               <div className="flex-1 overflow-y-auto pr-2 space-y-6 custom-scrollbar min-h-0">
                 {/* 2 Column Layout */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  
+
                   {/* Core Identity Details */}
                   <div className="space-y-5">
                     <h4 className="text-xs font-black text-blue-500 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 pb-2">Core Identity</h4>
 
                     {/* Logo Display */}
                     <div className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5">
-                       <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-tr from-blue-500 to-indigo-600 text-white font-black flex items-center justify-center text-xl shadow-md shrink-0">
+                      <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-tr from-blue-500 to-indigo-600 text-white font-black flex items-center justify-center text-xl shadow-md shrink-0">
                         {editCompanyLogoUrl ? (
-                          <img 
-                            src={editCompanyLogoUrl.startsWith("http") ? editCompanyLogoUrl : `${apiUrl}${editCompanyLogoUrl}`} 
-                            alt="Logo" 
-                            className="w-full h-full object-cover" 
+                          <img
+                            src={editCompanyLogoUrl.startsWith("http") ? editCompanyLogoUrl : `${apiUrl}${editCompanyLogoUrl}`}
+                            alt="Logo"
+                            className="w-full h-full object-cover"
                           />
                         ) : (
                           editCompanyName.charAt(0).toUpperCase()
                         )}
                       </div>
                       <div>
-                        <h5 className="text-xs font-bold text-gray-900 dark:text-white">Company Logo</h5>
+                        <h5 className="text-xs font-semibold text-gray-900 dark:text-white">Company Logo</h5>
                         <p className="text-[10px] text-gray-400 mt-1">
                           {editCompanyLogoUrl ? "Logo updated." : "No logo uploaded."}
                         </p>
                       </div>
                     </div>
-                    
+
                     <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Company Name</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={editCompanyName}
                         onChange={(e) => setEditCompanyName(e.target.value)}
                         required
-                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
 
                     <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Company Email</label>
-                      <input 
-                        type="email" 
+                      <input
+                        type="email"
                         value={editCompanyEmail}
                         onChange={(e) => setEditCompanyEmail(e.target.value)}
                         required
-                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
 
                     <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Slug</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={editCompanySlug}
                         onChange={(e) => setEditCompanySlug(e.target.value)}
-                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
 
-                     <div className="space-y-2">
+                    <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Upload Logo</label>
-                      <input 
-                        type="file" 
+                      <input
+                        type="file"
                         accept="image/*"
                         onChange={(e) => handleLogoUpload(e.target.files[0], true)}
-                        className="w-full text-xs font-bold text-gray-500 dark:text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-blue-500/10 file:text-blue-500 hover:file:bg-blue-500/20 file:cursor-pointer"
+                        className="w-full text-xs font-semibold text-gray-500 dark:text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-blue-500/10 file:text-blue-500 hover:file:bg-blue-500/20 file:cursor-pointer"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Plan</label>
-                        <select 
+                        <select
                           value={editCompanyPlan}
                           onChange={(e) => setEditCompanyPlan(e.target.value)}
-                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                         >
                           <option value="free" className="bg-white dark:bg-[#161432]">Free</option>
                           <option value="pro" className="bg-white dark:bg-[#161432]">Pro</option>
@@ -628,10 +628,10 @@ const CompaniesListView = () => {
 
                       <div className="space-y-2">
                         <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Status</label>
-                        <select 
+                        <select
                           value={editCompanyIsActive ? "true" : "false"}
                           onChange={(e) => setEditCompanyIsActive(e.target.value === "true")}
-                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                         >
                           <option value="true" className="bg-white dark:bg-[#161432]">Active</option>
                           <option value="false" className="bg-white dark:bg-[#161432]">Suspended</option>
@@ -646,44 +646,44 @@ const CompaniesListView = () => {
 
                     <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Timezone</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={editCompanyTimezone}
                         onChange={(e) => setEditCompanyTimezone(e.target.value)}
                         placeholder="e.g. Asia/Kolkata"
-                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Currency</label>
-                        <input 
-                          type="text" 
+                        <input
+                          type="text"
                           value={editCompanyCurrency}
                           onChange={(e) => setEditCompanyCurrency(e.target.value)}
                           placeholder="e.g. INR"
-                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                         />
                       </div>
                       <div className="space-y-2">
                         <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Language</label>
-                        <input 
-                          type="text" 
+                        <input
+                          type="text"
                           value={editCompanyLanguage}
                           onChange={(e) => setEditCompanyLanguage(e.target.value)}
                           placeholder="e.g. en"
-                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                          className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Date Format</label>
-                      <select 
+                      <select
                         value={editCompanyDateFormat}
                         onChange={(e) => setEditCompanyDateFormat(e.target.value)}
-                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       >
                         <option value="DD/MM/YYYY" className="bg-white dark:bg-[#161432]">DD/MM/YYYY</option>
                         <option value="MM/DD/YYYY" className="bg-white dark:bg-[#161432]">MM/DD/YYYY</option>
@@ -694,16 +694,16 @@ const CompaniesListView = () => {
                     {/* Read Only Stats */}
                     <div className="p-4 rounded-2xl bg-gray-50 dark:bg-white/5 space-y-2 text-xs">
                       <div className="flex justify-between items-center">
-                        <span className="font-bold text-gray-400">Workspace Code:</span>
+                        <span className="font-semibold text-gray-400">Workspace Code:</span>
                         <span className="font-black text-gray-700 dark:text-white select-all">{selectedCompany.code || "N/A"}</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="font-bold text-gray-400">Invite Code:</span>
+                        <span className="font-semibold text-gray-400">Invite Code:</span>
                         <div className="flex items-center gap-1">
                           <span className="font-black text-gray-700 dark:text-white select-all">{selectedCompany.inviteCode || "N/A"}</span>
                           {selectedCompany.inviteCode && (
-                            <button 
-                              type="button" 
+                            <button
+                              type="button"
                               onClick={() => {
                                 navigator.clipboard.writeText(selectedCompany.inviteCode);
                                 toast.success("Invite code copied!");
@@ -718,7 +718,7 @@ const CompaniesListView = () => {
                       </div>
                       {selectedCompany.inviteCodeExpiry && (
                         <div className="flex justify-between items-center">
-                          <span className="font-bold text-gray-400">Code Expiry:</span>
+                          <span className="font-semibold text-gray-400">Code Expiry:</span>
                           <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">
                             {new Date(selectedCompany.inviteCodeExpiry).toLocaleDateString()}
                           </span>
@@ -732,14 +732,14 @@ const CompaniesListView = () => {
 
               {/* Pinned Footer */}
               <div className="flex gap-4 pt-4 mt-4 border-t border-gray-100 dark:border-white/5 shrink-0">
-                <button 
+                <button
                   type="button"
                   onClick={() => setEditModalOpen(false)}
                   className="flex-1 py-3.5 bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 font-black rounded-2xl transition-all active:scale-95 text-xs uppercase"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   type="submit"
                   className="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl transition-all active:scale-95 text-xs uppercase shadow-lg shadow-blue-500/20"
                 >

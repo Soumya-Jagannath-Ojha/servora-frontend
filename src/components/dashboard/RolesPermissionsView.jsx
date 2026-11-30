@@ -145,25 +145,23 @@ const RolesPermissionsView = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight">Roles & Permissions</h2>
-          <p className="text-xs text-gray-500 font-bold mt-1">Configure role-based access control and assign security levels to team members.</p>
+          <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">Roles & Permissions</h2>
+          <p className="text-xs text-gray-500 font-semibold mt-1">Configure role-based access control and assign security levels to team members.</p>
         </div>
 
         <div className="flex bg-gray-100 dark:bg-white/5 p-1 rounded-xl h-11 items-center shrink-0">
-          <button 
+          <button
             onClick={() => setSubTab("roles")}
-            className={`h-full px-4 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
-              subTab === "roles" ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-            }`}
+            className={`h-full px-4 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 ${subTab === "roles" ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              }`}
           >
             <span className="material-symbols-outlined text-base">security</span>
             <span>Manage Roles</span>
           </button>
-          <button 
+          <button
             onClick={() => setSubTab("users")}
-            className={`h-full px-4 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
-              subTab === "users" ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-            }`}
+            className={`h-full px-4 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 ${subTab === "users" ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              }`}
           >
             <span className="material-symbols-outlined text-base">group</span>
             <span>Assign Members</span>
@@ -187,14 +185,14 @@ const RolesPermissionsView = () => {
                   </span>
                   {!role.isSystemRole && (
                     <div className="flex items-center gap-1 shrink-0">
-                      <button 
+                      <button
                         onClick={() => handleOpenEditModal(role)}
                         className="w-8 h-8 shrink-0 aspect-square flex items-center justify-center text-gray-400 hover:text-blue-500 hover:bg-blue-500/10 rounded-full transition-colors"
                         title="Edit Role"
                       >
                         <span className="material-symbols-outlined text-base">edit</span>
                       </button>
-                      <button 
+                      <button
                         onClick={() => handleDeleteRole(role._id)}
                         className="w-8 h-8 shrink-0 aspect-square flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-full transition-colors"
                         title="Delete Role"
@@ -206,7 +204,7 @@ const RolesPermissionsView = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">{role.name.replace(/_/g, " ")}</h4>
+                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">{role.name.replace(/_/g, " ")}</h4>
                   <p className="text-xs text-gray-400 mt-2 font-medium leading-relaxed">{role.description || "No description provided."}</p>
                 </div>
               </div>
@@ -216,7 +214,7 @@ const RolesPermissionsView = () => {
                 <div className="flex flex-wrap gap-1.5">
                   {role.permissions?.length > 0 ? (
                     role.permissions.map((p) => (
-                      <span key={p._id || p} className="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-white/5 text-[9px] font-bold text-gray-600 dark:text-gray-300">
+                      <span key={p._id || p} className="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-white/5 text-[9px] font-semibold text-gray-600 dark:text-gray-300">
                         {p.label || p.module || "Access"}
                       </span>
                     ))
@@ -229,7 +227,7 @@ const RolesPermissionsView = () => {
           ))}
 
           {/* Add New Role Card */}
-          <button 
+          <button
             onClick={handleOpenCreateModal}
             className="border-2 border-dashed border-gray-200 dark:border-white/10 hover:border-blue-500/50 dark:hover:border-blue-500/50 rounded-3xl p-8 flex flex-col items-center justify-center gap-3 transition-all hover:shadow-lg group bg-transparent text-gray-400 hover:text-blue-500"
           >
@@ -254,27 +252,26 @@ const RolesPermissionsView = () => {
                 {users.map((u) => (
                   <tr key={u._id} className="hover:bg-gray-50/30 dark:hover:bg-white/5 transition-colors">
                     <td className="px-6 py-4 flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-blue-500/10 text-blue-500 font-bold flex items-center justify-center text-sm">
+                      <div className="w-9 h-9 rounded-full bg-blue-500/10 text-blue-500 font-semibold flex items-center justify-center text-sm">
                         {u.fullName ? u.fullName.charAt(0).toUpperCase() : u.username?.charAt(0).toUpperCase()}
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-gray-900 dark:text-white">{u.fullName || u.username}</p>
+                        <p className="text-xs font-semibold text-gray-900 dark:text-white">{u.fullName || u.username}</p>
                         {u.isAdmin && <span className="text-[9px] font-black text-blue-500 uppercase tracking-widest">Workspace Owner</span>}
                       </div>
                     </td>
                     <td className="px-6 py-4 text-xs font-medium text-gray-400">{u.email}</td>
                     <td className="px-6 py-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${
-                        u.role ? 'bg-blue-500/10 text-blue-500' : 'bg-gray-100 dark:bg-white/5 text-gray-400'
-                      }`}>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${u.role ? 'bg-blue-500/10 text-blue-500' : 'bg-gray-100 dark:bg-white/5 text-gray-400'
+                        }`}>
                         {u.role ? u.role.name : 'No Role'}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <select 
+                      <select
                         value={u.role?._id || ""}
                         onChange={(e) => handleAssignRole(u._id, e.target.value)}
-                        className="bg-gray-100 dark:bg-white/5 border-none rounded-xl text-xs font-bold py-1.5 px-3 focus:ring-2 focus:ring-blue-500/20 text-gray-700 dark:text-white cursor-pointer hover:bg-gray-200/50 dark:hover:bg-white/10 transition-colors"
+                        className="bg-gray-100 dark:bg-white/5 border-none rounded-xl text-xs font-semibold py-1.5 px-3 focus:ring-2 focus:ring-blue-500/20 text-gray-700 dark:text-white cursor-pointer hover:bg-gray-200/50 dark:hover:bg-white/10 transition-colors"
                       >
                         <option value="" className="bg-white dark:bg-[#161432]">Unassigned</option>
                         {roles.map((r) => (
@@ -295,10 +292,10 @@ const RolesPermissionsView = () => {
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="w-full max-w-2xl bg-white dark:bg-[#121124] rounded-[32px] border border-gray-100 dark:border-white/5 shadow-2xl p-8 space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar animate-scale-in">
             <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4">
-              <h3 className="text-xl font-black text-gray-900 dark:text-white">
+              <h3 className="text-xl font-semibold dark:text-white">
                 {editingRole ? "Edit Custom Role" : "Create Custom Role"}
               </h3>
-              <button 
+              <button
                 onClick={() => setModalOpen(false)}
                 className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-100   rounded-full transition-all"
               >
@@ -309,8 +306,8 @@ const RolesPermissionsView = () => {
             <form onSubmit={handleSaveRole} className="space-y-6">
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Role Name</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   value={roleName}
                   onChange={(e) => setRoleName(e.target.value)}
                   placeholder="e.g. HR_MANAGER"
@@ -321,7 +318,7 @@ const RolesPermissionsView = () => {
 
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Description</label>
-                <textarea 
+                <textarea
                   value={roleDesc}
                   onChange={(e) => setRoleDesc(e.target.value)}
                   placeholder="Describe the responsibilities of this security role..."
@@ -336,16 +333,16 @@ const RolesPermissionsView = () => {
                   {permissions.map((p) => {
                     const isSelected = selectedPermissions.includes(p._id);
                     return (
-                      <div 
-                        key={p._id} 
+                      <div
+                        key={p._id}
                         onClick={() => handleTogglePermission(p._id)}
                         className={`p-5 rounded-2xl border cursor-pointer transition-all flex justify-between items-start group ${isSelected
-                            ? "bg-blue-500/5 border-blue-500/50 shadow-md shadow-blue-500/5"
-                            : "bg-gray-50 dark:bg-white/5 border-transparent hover:border-gray-200 dark:hover:border-white/10"
+                          ? "bg-blue-500/5 border-blue-500/50 shadow-md shadow-blue-500/5"
+                          : "bg-gray-50 dark:bg-white/5 border-transparent hover:border-gray-200 dark:hover:border-white/10"
                           }`}
                       >
                         <div className="space-y-1">
-                          <p className={`text-xs font-bold transition-colors ${isSelected ? "text-blue-500" : "text-gray-900 dark:text-white"}`}>
+                          <p className={`text-xs font-semibold transition-colors ${isSelected ? "text-blue-500" : "text-gray-900 dark:text-white"}`}>
                             {p.label || p.module}
                           </p>
                           <p className="text-[10px] text-gray-400 font-medium">Access controls for module actions</p>
@@ -361,14 +358,14 @@ const RolesPermissionsView = () => {
               </div>
 
               <div className="flex gap-4 pt-4 border-t border-gray-100 dark:border-white/5">
-                <button 
+                <button
                   type="button"
                   onClick={() => setModalOpen(false)}
                   className="flex-1 py-3 bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 font-black rounded-2xl transition-all active:scale-95 text-sm"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   type="submit"
                   className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl transition-all active:scale-95 text-sm shadow-lg shadow-blue-500/20"
                 >

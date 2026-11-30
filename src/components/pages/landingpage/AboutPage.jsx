@@ -67,7 +67,7 @@ function AboutPage() {
     <PageTransition>
       <section className="py-16 sm:py-24 px-4 overflow-hidden">
         <div className="max-w-4xl mx-auto text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 animate-slide-up">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white mb-6 animate-slide-up">
             Building the future of <span className="text-blue-600 dark:text-blue-400">project management</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed animate-slide-up" style={{ animationDelay: '0.1s' }}>
@@ -94,8 +94,8 @@ function AboutPage() {
           <span className="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 mb-4 animate-scale-in">
             Testimonials
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight max-w-2xl">
-            Real feedback from the community on our impact. 
+          <h2 className="text-3xl sm:text-4xl font-semibold dark:text-white tracking-tight leading-tight max-w-2xl">
+            Real feedback from the community on our impact.
           </h2>
         </div>
 
@@ -124,8 +124,8 @@ function AboutPage() {
                       {t.avatar}
                     </div>
                     <div className="min-w-0">
-                      <h4 className="font-bold text-gray-900 dark:text-white text-sm truncate">{t.name}</h4>
-                      <p className="text-[10px] text-gray-400 font-bold mt-0.5 truncate">{t.role}</p>
+                      <h4 className="font-semibold text-gray-900 dark:text-white text-sm truncate">{t.name}</h4>
+                      <p className="text-[10px] text-gray-400 font-semibold mt-0.5 truncate">{t.role}</p>
                     </div>
                   </div>
                 </div>
@@ -152,8 +152,8 @@ function AboutPage() {
                       {t.avatar}
                     </div>
                     <div className="min-w-0">
-                      <h4 className="font-bold text-gray-900 dark:text-white text-sm truncate">{t.name}</h4>
-                      <p className="text-[10px] text-gray-400 font-bold mt-0.5 truncate">{t.role}</p>
+                      <h4 className="font-semibold text-gray-900 dark:text-white text-sm truncate">{t.name}</h4>
+                      <p className="text-[10px] text-gray-400 font-semibold mt-0.5 truncate">{t.role}</p>
                     </div>
                   </div>
                 </div>

@@ -36,7 +36,7 @@ function PricingPage() {
     <PageTransition>
       <section className="py-16 sm:py-24 px-4">
         <div className="max-w-4xl mx-auto text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 animate-slide-up">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white mb-6 animate-slide-up">
             Simple, transparent <span className="text-blue-600 dark:text-blue-400">pricing</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed animate-slide-up" style={{ animationDelay: '0.1s' }}>
@@ -48,11 +48,10 @@ function PricingPage() {
           {plans.map((plan, i) => (
             <div
               key={plan.name}
-              className={`relative bg-white dark:bg-gray-800/80 rounded-2xl border-2 transition-all duration-300 hover:-translate-y-1 animate-slide-up ${
-                plan.popular
+              className={`relative bg-white dark:bg-gray-800/80 rounded-2xl border-2 transition-all duration-300 hover:-translate-y-1 animate-slide-up ${plan.popular
                   ? 'border-blue-500 shadow-lg shadow-blue-500/10'
                   : 'border-gray-200/80 dark:border-white/10 shadow-sm'
-              }`}
+                }`}
               style={{ animationDelay: `${0.2 + i * 0.1}s` }}
             >
               {plan.popular && (
@@ -61,9 +60,9 @@ function PricingPage() {
                 </div>
               )}
               <div className="p-8">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{plan.name}</h3>
+                <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">{plan.name}</h3>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-4xl font-bold text-gray-900 dark:text-white">{plan.price}</span>
+                  <span className="text-4xl font-semibold text-gray-900 dark:text-white">{plan.price}</span>
                   <span className="text-gray-500 dark:text-gray-400">{plan.period}</span>
                 </div>
                 <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">{plan.desc}</p>
@@ -79,11 +78,10 @@ function PricingPage() {
                 </ul>
                 <Link
                   to="/contact"
-                  className={`block w-full py-4 rounded-xl text-center font-semibold transition-all ${
-                    plan.popular
+                  className={`block w-full py-4 rounded-xl text-center font-semibold transition-all ${plan.popular
                       ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25'
                       : 'border-2 border-gray-300 dark:border-white/20 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5'
-                  }`}
+                    }`}
                 >
                   {plan.cta}
                 </Link>

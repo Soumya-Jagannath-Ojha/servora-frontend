@@ -19,7 +19,7 @@ function ContactPage() {
     <PageTransition>
       <section className="py-16 sm:py-24 px-4">
         <div className="max-w-4xl mx-auto text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 animate-slide-up">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white mb-6 animate-slide-up">
             Let&apos;s <span className="text-blue-600 dark:text-blue-400">connect</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed animate-slide-up" style={{ animationDelay: '0.1s' }}>

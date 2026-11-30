@@ -27,7 +27,7 @@ function SolutionsPage() {
     <PageTransition>
       <section className="py-16 sm:py-24 px-4">
         <div className="max-w-4xl mx-auto text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 animate-slide-up">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white mb-6 animate-slide-up">
             Built for every <span className="text-blue-600 dark:text-blue-400">stage of growth</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed animate-slide-up" style={{ animationDelay: '0.1s' }}>
@@ -44,7 +44,7 @@ function SolutionsPage() {
             >
               <div className="h-1 bg-blue-600 group-hover:bg-blue-500 transition-colors" />
               <div className="p-8">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">{s.title}</h3>
+                <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3">{s.title}</h3>
                 <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">{s.desc}</p>
                 <ul className="space-y-2 mb-8">
                   {s.features.map((f) => (

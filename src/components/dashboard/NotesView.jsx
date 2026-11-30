@@ -28,9 +28,9 @@ const NotesView = () => {
   const handleCreateNote = (e) => {
     e.preventDefault();
     if (!newNoteTitle.trim() || !newNoteContent.trim() || !selectedProjectId) return;
-    dispatch(createNote({ 
-      projectId: selectedProjectId, 
-      noteData: { title: newNoteTitle, content: newNoteContent } 
+    dispatch(createNote({
+      projectId: selectedProjectId,
+      noteData: { title: newNoteTitle, content: newNoteContent }
     })).then(() => {
       setNewNoteTitle("");
       setNewNoteContent("");
@@ -39,7 +39,7 @@ const NotesView = () => {
   };
 
   const handleDeleteNote = (noteId) => {
-    if(window.confirm("Are you sure you want to delete this note?")) {
+    if (window.confirm("Are you sure you want to delete this note?")) {
       dispatch(deleteNote({ projectId: selectedProjectId, noteId }));
     }
   };
@@ -48,16 +48,16 @@ const NotesView = () => {
     <div className="space-y-10 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight">Notes</h2>
-          <p className="text-[11px] text-gray-500 font-bold mt-1">Keep track of important project documentation</p>
+          <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">Notes</h2>
+          <p className="text-[11px] text-gray-500 font-semibold mt-1">Keep track of important project documentation</p>
         </div>
-        
+
         <div className="flex items-center gap-3 w-full sm:w-auto">
           {projects.length > 0 && (
             <select
               value={selectedProjectId}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="h-11 bg-white dark:bg-[#151426] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white rounded-xl px-4 text-sm font-bold shadow-sm focus:ring-2 focus:ring-blue-500"
+              className="h-11 bg-white dark:bg-[#151426] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white rounded-xl px-4 text-sm font-semibold shadow-sm focus:ring-2 focus:ring-blue-500"
             >
               <option value="" disabled>Select Project</option>
               {projects.map(p => {
@@ -69,7 +69,7 @@ const NotesView = () => {
             </select>
           )}
 
-          <button 
+          <button
             onClick={() => setIsNoteModalOpen(true)}
             className="h-11 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-2xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md shadow-emerald-500/20 shrink-0"
             disabled={!selectedProjectId}
@@ -83,7 +83,7 @@ const NotesView = () => {
       {!selectedProjectId ? (
         <div className="flex flex-col items-center justify-center py-20 text-gray-400 border border-dashed border-gray-100 dark:border-white/5 rounded-3xl">
           <span className="material-symbols-outlined text-6xl mb-4 animate-float">folder</span>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Select a Project</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Select a Project</h2>
           <p className="text-xs text-center max-w-xs mt-1 text-gray-400">Please select a project to view its notes.</p>
         </div>
       ) : loading && notes.length === 0 ? (
@@ -93,7 +93,7 @@ const NotesView = () => {
       ) : notes.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-gray-400 border border-dashed border-gray-100 dark:border-white/5 rounded-3xl">
           <span className="material-symbols-outlined text-6xl mb-4 animate-float">description</span>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">No Notes Found</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">No Notes Found</h2>
           <p className="text-xs text-center max-w-xs mt-1 text-gray-400">Create a note to start documenting.</p>
         </div>
       ) : (
@@ -108,7 +108,7 @@ const NotesView = () => {
                   <span className="material-symbols-outlined text-lg">delete</span>
                 </button>
               </div>
-              <h3 className="text-lg font-black text-gray-900 dark:text-white mb-2 line-clamp-1">{note.title}</h3>
+              <h3 className="text-lg font-semibold dark:text-white mb-2 line-clamp-1">{note.title}</h3>
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 line-clamp-4 leading-relaxed">{note.content}</p>
             </div>
           ))}
@@ -121,7 +121,7 @@ const NotesView = () => {
           <div className="absolute inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-sm" onClick={() => setIsNoteModalOpen(false)}></div>
           <div className="relative bg-white dark:bg-[#0b0a19] rounded-3xl w-full max-w-md p-6 shadow-2xl animate-scale-up border border-gray-100 dark:border-white/10">
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-black text-gray-900 dark:text-white">Create Note</h3>
+              <h3 className="text-xl font-semibold dark:text-white">Create Note</h3>
               <button onClick={() => setIsNoteModalOpen(false)} className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
                 <span className="material-symbols-outlined">close</span>
               </button>
@@ -129,18 +129,18 @@ const NotesView = () => {
             <form onSubmit={handleCreateNote}>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-black text-gray-900 dark:text-white uppercase tracking-widest mb-2">Note Title</label>
+                  <label className="block text-xs font-semibold dark:text-white uppercase tracking-widest mb-2">Note Title</label>
                   <input
                     type="text"
                     value={newNoteTitle}
                     onChange={(e) => setNewNoteTitle(e.target.value)}
                     placeholder="Enter note title..."
-                    className="w-full h-12 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 text-sm font-bold text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all"
+                    className="w-full h-12 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 text-sm font-semibold text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all"
                     autoFocus
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-black text-gray-900 dark:text-white uppercase tracking-widest mb-2">Content</label>
+                  <label className="block text-xs font-semibold dark:text-white uppercase tracking-widest mb-2">Content</label>
                   <textarea
                     value={newNoteContent}
                     onChange={(e) => setNewNoteContent(e.target.value)}

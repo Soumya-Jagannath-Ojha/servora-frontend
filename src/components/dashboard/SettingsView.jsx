@@ -75,16 +75,16 @@ const SettingsView = () => {
     <div className="space-y-8 animate-fade-in-up">
       {/* Header section */}
       <div>
-        <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight">Settings</h2>
-        <p className="text-xs text-gray-400 mt-1 font-bold">Manage your organization configurations and defaults.</p>
+        <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">Settings</h2>
+        <p className="text-xs text-gray-400 mt-1 font-semibold">Manage your organization configurations and defaults.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Settings Form Card */}
         <div className="lg:col-span-2 glass-card p-6 md:p-8 rounded-[32px] overflow-hidden border border-gray-100 dark:border-white/5">
           <div className="mb-6">
-            <h3 className="text-lg font-black text-gray-900 dark:text-white">Company Preferences</h3>
-            <p className="text-xs text-gray-400 font-bold">Set global parameters for dates, currencies, and translation.</p>
+            <h3 className="text-lg font-semibold dark:text-white">Company Preferences</h3>
+            <p className="text-xs text-gray-400 font-semibold">Set global parameters for dates, currencies, and translation.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -100,7 +100,7 @@ const SettingsView = () => {
                     name="dateFormat"
                     value={settings.dateFormat}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white appearance-none"
+                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white appearance-none"
                   >
                     <option value="DD/MM/YYYY" className="dark:bg-[#161432]">DD/MM/YYYY (e.g. 02/06/2026)</option>
                     <option value="MM/DD/YYYY" className="dark:bg-[#161432]">MM/DD/YYYY (e.g. 06/02/2026)</option>
@@ -120,7 +120,7 @@ const SettingsView = () => {
                     name="timezone"
                     value={settings.timezone}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white appearance-none"
+                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white appearance-none"
                   >
                     <option value="Asia/Kolkata" className="dark:bg-[#161432]">Asia/Kolkata (IST)</option>
                     <option value="UTC" className="dark:bg-[#161432]">UTC</option>
@@ -141,7 +141,7 @@ const SettingsView = () => {
                     name="currency"
                     value={settings.currency}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white appearance-none"
+                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white appearance-none"
                   >
                     <option value="INR" className="dark:bg-[#161432]">INR (₹) - Indian Rupee</option>
                     <option value="USD" className="dark:bg-[#161432]">USD ($) - US Dollar</option>
@@ -162,7 +162,7 @@ const SettingsView = () => {
                     name="language"
                     value={settings.language}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white appearance-none"
+                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white appearance-none"
                   >
                     <option value="en" className="dark:bg-[#161432]">English (EN)</option>
                     <option value="es" className="dark:bg-[#161432]">Spanish (ES)</option>
@@ -198,18 +198,18 @@ const SettingsView = () => {
         {/* Informational Sidebar */}
         <div className="space-y-6">
           <div className="glass-card p-6 rounded-[28px] border border-gray-100 dark:border-white/5 shadow-md">
-            <h4 className="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider mb-3">Organization Details</h4>
+            <h4 className="text-sm font-semibold dark:text-white uppercase tracking-wider mb-3">Organization Details</h4>
             <div className="space-y-3 text-xs">
               <div>
-                <span className="text-gray-400 font-bold block">Company Name</span>
+                <span className="text-gray-400 font-semibold block">Company Name</span>
                 <span className="text-gray-950 dark:text-white font-extrabold">{currentUser?.company?.companyName || "N/A"}</span>
               </div>
               <div>
-                <span className="text-gray-400 font-bold block">Slug</span>
+                <span className="text-gray-400 font-semibold block">Slug</span>
                 <span className="text-gray-950 dark:text-white font-extrabold">{currentUser?.company?.slug || "N/A"}</span>
               </div>
               <div>
-                <span className="text-gray-400 font-bold block">Company Code</span>
+                <span className="text-gray-400 font-semibold block">Company Code</span>
                 <span className="text-gray-950 dark:text-white font-extrabold">{currentUser?.company?.code || "N/A"}</span>
               </div>
             </div>
@@ -218,8 +218,8 @@ const SettingsView = () => {
           <div className="glass-card p-6 rounded-[28px] border border-amber-500/20 bg-amber-500/5 shadow-md flex gap-3">
             <ShieldAlert className="text-amber-500 shrink-0" size={18} />
             <div>
-              <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider mb-1">Workspace Admin Access</h4>
-              <p className="text-[10px] text-gray-500 dark:text-gray-400 font-bold leading-normal">
+              <h4 className="text-xs font-semibold dark:text-white uppercase tracking-wider mb-1">Workspace Admin Access</h4>
+              <p className="text-[10px] text-gray-500 dark:text-gray-400 font-semibold leading-normal">
                 Only organization administrators can modify settings. Changes will be reflected globally across all workspaces.
               </p>
             </div>

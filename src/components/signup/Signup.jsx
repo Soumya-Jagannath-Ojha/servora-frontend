@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff, ChevronRight, ChevronLeft, Briefcase, User, GraduationCap, Heart, CheckCircle2, ChevronDown } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { apiUrl } from '../../utils/config';
+import Logo from '../common/Logo';
 
 const countries = {
   "India": ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"],
@@ -15,7 +16,7 @@ const countries = {
 const Signup = () => {
   const [searchParams] = useSearchParams();
   const isInvited = !!searchParams.get("token") || !!sessionStorage.getItem("inviteToken");
-  
+
   const [step, setStep] = useState(0);
   const [formdata, setFormdata] = useState({
     email: searchParams.get("email") || "",
@@ -84,7 +85,7 @@ const Signup = () => {
 
   const handlchange = (e) => {
     const { name, value } = e.target;
-    
+
     // Clear error when user types
     if (errors[name]) {
       setErrors({ ...errors, [name]: "" });
@@ -100,8 +101,8 @@ const Signup = () => {
   const nextStep = () => {
     if (step === 0) {
       const newErrors = {};
-      const fieldsToValidate = isInvited 
-        ? ["email", "fullName", "password"] 
+      const fieldsToValidate = isInvited
+        ? ["email", "fullName", "password"]
         : ["email", "fullName", "password", "organizationName", "country", "state"];
 
       fieldsToValidate.forEach(field => {
@@ -171,14 +172,14 @@ const Signup = () => {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
             <div className="space-y-2 mb-2">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
                 {isInvited ? "Set Up Your Profile Password" : "What are your account and organization details?"}
               </h2>
               <p className="text-gray-500 dark:text-gray-400">
                 {isInvited ? `Complete your registration to join ${searchParams.get("workspace") || "the workspace"}` : "Tell us a bit about you and your organization"}
               </p>
             </div>
-            
+
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-1">What's your email address?</label>
@@ -188,9 +189,8 @@ const Signup = () => {
                   placeholder="name@company.com"
                   value={formdata.email}
                   disabled={isInvited}
-                  className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all disabled:opacity-75 ${
-                    errors.email ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
-                  }`}
+                  className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all disabled:opacity-75 ${errors.email ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
+                    }`}
                   onChange={handlchange}
                   required
                 />
@@ -204,9 +204,8 @@ const Signup = () => {
                   name="fullName"
                   placeholder="John Doe"
                   value={formdata.fullName}
-                  className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${
-                    errors.fullName ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
-                  }`}
+                  className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${errors.fullName ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
+                    }`}
                   onChange={handlchange}
                   required
                 />
@@ -222,9 +221,8 @@ const Signup = () => {
                       name="organizationName"
                       placeholder="Organization Name"
                       value={formdata.organizationName}
-                      className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${
-                        errors.organizationName ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
-                      }`}
+                      className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${errors.organizationName ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
+                        }`}
                       onChange={handlchange}
                       required
                     />
@@ -238,9 +236,8 @@ const Signup = () => {
                         <select
                           name="country"
                           value={formdata.country}
-                          className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all appearance-none pr-10 ${
-                            errors.country ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
-                          }`}
+                          className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all appearance-none pr-10 ${errors.country ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
+                            }`}
                           onChange={handlchange}
                           required
                         >
@@ -260,9 +257,8 @@ const Signup = () => {
                           name="state"
                           value={formdata.state}
                           disabled={!formdata.country}
-                          className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all appearance-none pr-10 disabled:opacity-50 ${
-                            errors.state ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
-                          }`}
+                          className={`w-full rounded-xl px-4 py-3 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all appearance-none pr-10 disabled:opacity-50 ${errors.state ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
+                            }`}
                           onChange={handlchange}
                           required
                         >
@@ -299,9 +295,8 @@ const Signup = () => {
                     name="password"
                     placeholder="••••••••"
                     value={formdata.password}
-                    className={`w-full rounded-xl px-4 py-3 pr-12 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${
-                      errors.password ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
-                    }`}
+                    className={`w-full rounded-xl px-4 py-3 pr-12 border bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${errors.password ? 'border-red-500 focus:ring-red-500/20' : 'border-gray-200 dark:border-white/10 focus:ring-blue-500/20 focus:border-blue-500'
+                      }`}
                     onChange={handlchange}
                     required
                   />
@@ -337,11 +332,10 @@ const Signup = () => {
                   key={p.id}
                   type="button"
                   onClick={() => handleOnboardingChange('purpose', p.id)}
-                  className={`flex flex-col items-center justify-center p-6 rounded-2xl border-2 transition-all gap-3 ${
-                    formdata.onboarding.purpose === p.id
+                  className={`flex flex-col items-center justify-center p-6 rounded-2xl border-2 transition-all gap-3 ${formdata.onboarding.purpose === p.id
                       ? 'border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400'
                       : 'border-gray-100 dark:border-white/5 hover:border-blue-200 dark:hover:border-blue-500/30 text-gray-600 dark:text-gray-400'
-                  }`}
+                    }`}
                 >
                   {p.icon}
                   <span className="font-medium">{p.label}</span>
@@ -364,11 +358,10 @@ const Signup = () => {
                   key={r}
                   type="button"
                   onClick={() => handleOnboardingChange('role', r)}
-                  className={`px-5 py-2.5 rounded-full border-2 transition-all text-sm font-medium ${
-                    formdata.onboarding.role === r
+                  className={`px-5 py-2.5 rounded-full border-2 transition-all text-sm font-medium ${formdata.onboarding.role === r
                       ? 'border-blue-500 bg-blue-500 text-white shadow-md shadow-blue-500/20'
                       : 'border-gray-200 dark:border-white/10 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'
-                  }`}
+                    }`}
                 >
                   {r}
                 </button>
@@ -388,11 +381,10 @@ const Signup = () => {
                     key={s}
                     type="button"
                     onClick={() => handleOnboardingChange('teamSize', s)}
-                    className={`px-4 py-2 rounded-full border-2 transition-all text-sm font-medium ${
-                      formdata.onboarding.teamSize === s
+                    className={`px-4 py-2 rounded-full border-2 transition-all text-sm font-medium ${formdata.onboarding.teamSize === s
                         ? 'border-blue-500 bg-blue-500 text-white'
                         : 'border-gray-200 dark:border-white/10 dark:text-gray-300'
-                    }`}
+                      }`}
                   >
                     {s}
                   </button>
@@ -408,11 +400,10 @@ const Signup = () => {
                     key={s}
                     type="button"
                     onClick={() => handleOnboardingChange('companySize', s)}
-                    className={`px-4 py-2 rounded-full border-2 transition-all text-sm font-medium ${
-                      formdata.onboarding.companySize === s
+                    className={`px-4 py-2 rounded-full border-2 transition-all text-sm font-medium ${formdata.onboarding.companySize === s
                         ? 'border-blue-500 bg-blue-500 text-white'
                         : 'border-gray-200 dark:border-white/10 dark:text-gray-300'
-                    }`}
+                      }`}
                   >
                     {s}
                   </button>
@@ -440,11 +431,10 @@ const Signup = () => {
                   key={a}
                   type="button"
                   onClick={() => handleOnboardingChange('firstManagementArea', a)}
-                  className={`px-5 py-2.5 rounded-full border-2 transition-all text-sm font-medium ${
-                    formdata.onboarding.firstManagementArea === a
+                  className={`px-5 py-2.5 rounded-full border-2 transition-all text-sm font-medium ${formdata.onboarding.firstManagementArea === a
                       ? 'border-blue-500 bg-blue-500 text-white shadow-md shadow-blue-500/20'
                       : 'border-gray-200 dark:border-white/10 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'
-                  }`}
+                    }`}
                 >
                   {a}
                 </button>
@@ -461,15 +451,17 @@ const Signup = () => {
   return (
     <div className="min-h-[90vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-2xl">
+        <div className="flex justify-center mb-6">
+          <Logo to="/" iconOnly size="lg" />
+        </div>
         {/* Progress Bar */}
         {!isInvited && (
           <div className="mb-8 flex items-center gap-2 px-2">
             {[0, 1, 2, 3, 4].map((s) => (
               <div
                 key={s}
-                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${
-                  step >= s ? 'bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.4)]' : 'bg-gray-200 dark:bg-white/10'
-                }`}
+                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? 'bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.4)]' : 'bg-gray-200 dark:bg-white/10'
+                  }`}
               />
             ))}
           </div>
@@ -484,8 +476,8 @@ const Signup = () => {
           {/* Navigation Buttons */}
           <div className="mt-8 flex gap-3">
             {step > 0 && (
-              <button 
-                onClick={prevStep} 
+              <button
+                onClick={prevStep}
                 className="flex-1 px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
               >
                 Back
@@ -494,9 +486,8 @@ const Signup = () => {
             <button
               disabled={loading}
               onClick={step === 4 || isInvited ? handleSubmit : nextStep}
-              className={`py-3 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 ${
-                step === 0 ? 'w-full' : 'flex-[2]'
-              } bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/25`}
+              className={`py-3 rounded-xl font-semibold transition-all shadow-lg flex items-center justify-center gap-2 ${step === 0 ? 'w-full' : 'flex-[2]'
+                } bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/25`}
             >
               {loading ? 'Creating...' : step === 4 || isInvited ? 'Finalize & Register' : 'Continue'}
             </button>

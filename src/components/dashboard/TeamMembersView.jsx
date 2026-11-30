@@ -6,18 +6,18 @@ import toast from "react-hot-toast";
 import { Loader2, Plus, Mail, Shield, UserX, UserCheck, RefreshCw, X, ChevronDown } from "lucide-react";
 import { formatDate } from "../../utils/date";
 import { apiUrl } from "../../utils/config";
- 
+
 const TeamMembersView = () => {
   const [activeTab, setActiveTab] = useState("members"); // members | invites
   const [members, setMembers] = useState([]);
   const [invites, setInvites] = useState([]);
-  
+
   const dateFormat = useSelector((state) => state.auth.user?.company?.settings?.dateFormat);
   const [loading, setLoading] = useState(false);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [isWorkspaceModalOpen, setIsWorkspaceModalOpen] = useState(false);
   const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
-  
+
   // Invite Form state
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState("MEMBER");
@@ -209,21 +209,21 @@ const TeamMembersView = () => {
       {/* Header section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight">Team Management</h2>
-          <p className="text-xs text-gray-400 mt-1 font-bold">Manage active team members and pending invitations.</p>
+          <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">Team Management</h2>
+          <p className="text-xs text-gray-400 mt-1 font-semibold">Manage active team members and pending invitations.</p>
         </div>
-        
+
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setIsRoleModalOpen(true)}
-            className="flex items-center justify-center gap-2 px-4 py-3 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-900 dark:text-white font-bold rounded-2xl transition-all active:scale-95 text-xs uppercase"
+            className="flex items-center justify-center gap-2 px-4 py-3 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-900 dark:text-white font-semibold rounded-2xl transition-all active:scale-95 text-xs uppercase"
           >
             <Plus size={14} />
             <span>Add Role</span>
           </button>
           <button
             onClick={() => setIsInviteModalOpen(true)}
-            className="flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition-all active:scale-95 text-xs uppercase shadow-lg shadow-blue-500/20"
+            className="flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-2xl transition-all active:scale-95 text-xs uppercase shadow-lg shadow-blue-500/20"
           >
             <Plus size={16} />
             <span>Invite Teammate</span>
@@ -235,9 +235,8 @@ const TeamMembersView = () => {
       <div className="flex border-b border-gray-100 dark:border-white/5 gap-6">
         <button
           onClick={() => setActiveTab("members")}
-          className={`pb-4 text-sm font-bold transition-all relative ${
-            activeTab === "members" ? "text-blue-500" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-          }`}
+          className={`pb-4 text-sm font-semibold transition-all relative ${activeTab === "members" ? "text-blue-500" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+            }`}
         >
           Active Members ({members.length})
           {activeTab === "members" && (
@@ -246,16 +245,15 @@ const TeamMembersView = () => {
         </button>
         <button
           onClick={() => setActiveTab("invites")}
-          className={`pb-4 text-sm font-bold transition-all relative ${
-            activeTab === "invites" ? "text-blue-500" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-          }`}
+          className={`pb-4 text-sm font-semibold transition-all relative ${activeTab === "invites" ? "text-blue-500" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+            }`}
         >
           Pending Invites ({invites.length})
           {activeTab === "invites" && (
             <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
           )}
         </button>
-        <button 
+        <button
           onClick={activeTab === "members" ? fetchMembers : fetchInvites}
           className="ml-auto pb-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
         >
@@ -268,7 +266,7 @@ const TeamMembersView = () => {
         {loading && (activeTab === "members" ? members.length === 0 : invites.length === 0) ? (
           <div className="flex flex-col items-center justify-center py-20 text-gray-400">
             <Loader2 className="animate-spin text-blue-500 mb-4" size={36} />
-            <p className="text-sm font-bold">Loading records...</p>
+            <p className="text-sm font-semibold">Loading records...</p>
           </div>
         ) : (
           <>
@@ -288,15 +286,15 @@ const TeamMembersView = () => {
                     <tbody className="divide-y divide-gray-50 dark:divide-white/5">
                       {members.map((member, index) => (
                         <tr key={member._id} className="text-sm group hover:bg-gray-50/50 dark:hover:bg-white/5 transition-all">
-                          <td className="py-4 pl-4 text-gray-400 font-bold w-12">{index + 1}</td>
+                          <td className="py-4 pl-4 text-gray-400 font-semibold w-12">{index + 1}</td>
                           <td className="py-4 pr-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 rounded-full bg-blue-500/10 text-blue-500 font-bold flex items-center justify-center text-xs border border-blue-500/20">
+                              <div className="w-9 h-9 rounded-full bg-blue-500/10 text-blue-500 font-semibold flex items-center justify-center text-xs border border-blue-500/20">
                                 {member.fullName ? member.fullName.charAt(0).toUpperCase() : member.username?.charAt(0).toUpperCase()}
                               </div>
                               <div>
-                                <p className="font-bold text-gray-900 dark:text-white">{member.fullName || "N/A"}</p>
-                                <p className="text-[10px] text-gray-400 font-bold">@{member.username}</p>
+                                <p className="font-semibold text-gray-900 dark:text-white">{member.fullName || "N/A"}</p>
+                                <p className="text-[10px] text-gray-400 font-semibold">@{member.username}</p>
                               </div>
                             </div>
                           </td>
@@ -304,12 +302,12 @@ const TeamMembersView = () => {
                           <td className="py-4">
                             <div className="flex items-center gap-1.5">
                               <Shield size={14} className={member.isAdmin ? "text-amber-500" : "text-blue-500"} />
-                              <span className={`text-xs font-bold ${member.isAdmin ? "text-amber-500" : "text-blue-500"}`}>
+                              <span className={`text-xs font-semibold ${member.isAdmin ? "text-amber-500" : "text-blue-500"}`}>
                                 {member.isAdmin ? "Workspace Admin" : "Member"}
                               </span>
                             </div>
                           </td>
-                          <td className="py-4 text-gray-400 text-xs font-bold">
+                          <td className="py-4 text-gray-400 text-xs font-semibold">
                             {formatDate(member.createdAt, dateFormat)}
                           </td>
                         </tr>
@@ -320,7 +318,7 @@ const TeamMembersView = () => {
               ) : (
                 <div className="text-center py-16">
                   <UserX size={48} className="mx-auto text-gray-300 dark:text-white/10 mb-4" />
-                  <h4 className="text-lg font-bold">No active members found</h4>
+                  <h4 className="text-lg font-semibold">No active members found</h4>
                   <p className="text-xs text-gray-400 mt-1">Start by inviting team members to your workspace.</p>
                 </div>
               )
@@ -342,21 +340,21 @@ const TeamMembersView = () => {
                     <tbody className="divide-y divide-gray-50 dark:divide-white/5">
                       {invites.map((invite, index) => (
                         <tr key={invite._id} className="text-sm group hover:bg-gray-50/50 dark:hover:bg-white/5 transition-all">
-                          <td className="py-4 pl-4 text-gray-400 font-bold w-12">{index + 1}</td>
-                          <td className="py-4 pr-4 font-bold text-gray-900 dark:text-white">
+                          <td className="py-4 pl-4 text-gray-400 font-semibold w-12">{index + 1}</td>
+                          <td className="py-4 pr-4 font-semibold text-gray-900 dark:text-white">
                             <div className="flex items-center gap-2">
                               <Mail size={14} className="text-gray-400" />
                               <span>{invite.email}</span>
                             </div>
                           </td>
                           <td className="py-4 capitalize font-semibold text-gray-500 dark:text-gray-300">{invite.role}</td>
-                          <td className="py-4 text-gray-400 text-xs font-bold">
+                          <td className="py-4 text-gray-400 text-xs font-semibold">
                             {formatDate(invite.expiresAt, dateFormat)}
                           </td>
                           <td className="py-4 text-right">
                             <button
                               onClick={() => handleRevokeInvite(invite._id)}
-                              className="px-3 py-1.5 text-xs font-bold text-red-500 hover:bg-red-500/10 rounded-xl transition-all"
+                              className="px-3 py-1.5 text-xs font-semibold text-red-500 hover:bg-red-500/10 rounded-xl transition-all"
                             >
                               Revoke Invite
                             </button>
@@ -369,7 +367,7 @@ const TeamMembersView = () => {
               ) : (
                 <div className="text-center py-16">
                   <UserCheck size={48} className="mx-auto text-gray-300 dark:text-white/10 mb-4" />
-                  <h4 className="text-lg font-bold">No pending invites</h4>
+                  <h4 className="text-lg font-semibold">No pending invites</h4>
                   <p className="text-xs text-gray-400 mt-1 font-semibold">Any pending email invites will appear here.</p>
                 </div>
               )
@@ -382,7 +380,7 @@ const TeamMembersView = () => {
       {isInviteModalOpen && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="fixed inset-0" onClick={() => setIsInviteModalOpen(false)} />
-          
+
           <div className="relative w-full max-w-md bg-white dark:bg-[#161432] border border-gray-100 dark:border-white/5 rounded-[32px] p-8 shadow-2xl z-10 animate-scale-in">
             <button
               onClick={() => setIsInviteModalOpen(false)}
@@ -391,8 +389,8 @@ const TeamMembersView = () => {
               <X size={18} />
             </button>
 
-            <h3 className="text-xl font-black text-gray-900 dark:text-white tracking-tight mb-2">Invite new member</h3>
-            <p className="text-xs text-gray-400 font-bold mb-6">Send an invitation email to join your workspace.</p>
+            <h3 className="text-xl font-semibold dark:text-white tracking-tight mb-2">Invite new member</h3>
+            <p className="text-xs text-gray-400 font-semibold mb-6">Send an invitation email to join your workspace.</p>
 
             <form onSubmit={handleSendInvite} className="space-y-5">
               <div className="space-y-2">
@@ -405,7 +403,7 @@ const TeamMembersView = () => {
                     onChange={(e) => setInviteEmail(e.target.value)}
                     placeholder="teammate@company.com"
                     required
-                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl pl-11 pr-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                    className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl pl-11 pr-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                   />
                 </div>
               </div>
@@ -416,7 +414,7 @@ const TeamMembersView = () => {
                   <select
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value)}
-                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white appearance-none pr-10"
+                    className="w-full bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white appearance-none pr-10"
                   >
                     <option value="MEMBER" className="dark:bg-[#161432]">Member</option>
                     <option value="PROJECT_ADMIN" className="dark:bg-[#161432]">Project Admin</option>
@@ -454,7 +452,7 @@ const TeamMembersView = () => {
       {isWorkspaceModalOpen && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="fixed inset-0" onClick={() => setIsWorkspaceModalOpen(false)} />
-          
+
           <div className="relative w-full max-w-md bg-white dark:bg-[#161432] border border-gray-100 dark:border-white/5 rounded-[32px] p-8 shadow-2xl z-10 animate-scale-in">
             <button
               onClick={() => setIsWorkspaceModalOpen(false)}
@@ -463,8 +461,8 @@ const TeamMembersView = () => {
               <X size={18} />
             </button>
 
-            <h3 className="text-xl font-black text-gray-900 dark:text-white tracking-tight mb-2">Create Workspace</h3>
-            <p className="text-xs text-gray-400 font-bold mb-6">Create a brand new workspace / company.</p>
+            <h3 className="text-xl font-semibold dark:text-white tracking-tight mb-2">Create Workspace</h3>
+            <p className="text-xs text-gray-400 font-semibold mb-6">Create a brand new workspace / company.</p>
 
             <form onSubmit={handleCreateWorkspace} className="space-y-5">
               <div className="space-y-2">
@@ -475,7 +473,7 @@ const TeamMembersView = () => {
                   onChange={(e) => setWorkspaceName(e.target.value)}
                   placeholder="e.g. Acme Industries"
                   required
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                 />
               </div>
 
@@ -487,7 +485,7 @@ const TeamMembersView = () => {
                   onChange={(e) => setWorkspaceEmail(e.target.value)}
                   placeholder="e.g. contact@acme.com"
                   required
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                 />
               </div>
 
@@ -498,7 +496,7 @@ const TeamMembersView = () => {
                   value={workspaceSlug}
                   onChange={(e) => setWorkspaceSlug(e.target.value)}
                   placeholder="e.g. acme-industries"
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                 />
               </div>
 
@@ -526,7 +524,7 @@ const TeamMembersView = () => {
       {isRoleModalOpen && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="fixed inset-0" onClick={() => setIsRoleModalOpen(false)} />
-          
+
           <div className="relative w-full max-w-md bg-white dark:bg-[#161432] border border-gray-100 dark:border-white/5 rounded-[32px] p-8 shadow-2xl z-10 animate-scale-in">
             <button
               onClick={() => setIsRoleModalOpen(false)}
@@ -535,8 +533,8 @@ const TeamMembersView = () => {
               <X size={18} />
             </button>
 
-            <h3 className="text-xl font-black text-gray-900 dark:text-white tracking-tight mb-2">Create Custom Role</h3>
-            <p className="text-xs text-gray-400 font-bold mb-6">Create a security role for access control.</p>
+            <h3 className="text-xl font-semibold dark:text-white tracking-tight mb-2">Create Custom Role</h3>
+            <p className="text-xs text-gray-400 font-semibold mb-6">Create a security role for access control.</p>
 
             <form onSubmit={handleCreateRole} className="space-y-5">
               <div className="space-y-2">
@@ -547,7 +545,7 @@ const TeamMembersView = () => {
                   onChange={(e) => setRoleName(e.target.value)}
                   placeholder="e.g. HR_MANAGER"
                   required
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500"
                 />
               </div>
 
@@ -558,7 +556,7 @@ const TeamMembersView = () => {
                   onChange={(e) => setRoleDesc(e.target.value)}
                   placeholder="Describe the role responsibilities..."
                   rows={3}
-                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white dark:placeholder-gray-500 resize-none"
+                  className="w-full bg-gray-50 dark:bg-white/5 border-none rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white dark:placeholder-gray-500 resize-none"
                 />
               </div>
 

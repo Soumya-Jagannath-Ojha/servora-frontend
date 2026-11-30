@@ -43,18 +43,17 @@
 
   /* ── Accent Brand Color — driven by tailwind.config.js colors.accent ── */
   .bg-accent-brand {
-    background-color: #ef476f;
-    
+    background-color: #2563eb;
   }
   .bg-accent-brand:hover {
-    background-color: #ee0335;
+    background-color: #1d4ed8;
   }
   .shadow-accent-brand {
-    box-shadow: 0 10px 25px -5px rgba(239, 71, 111, 0.4);
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
   }
 
   .text-primary-brand {
-    color: #ef476f;
+    color: #3b82f6;
   }
   
   .text-error-brand {

@@ -14,12 +14,19 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     const root = window.document.documentElement;
+    const favicon = document.querySelector("link[rel*='icon']");
     if (isDark) {
       root.classList.add('dark');
       localStorage.setItem('theme', 'dark');
+      if (favicon) {
+        favicon.href = '/favicon-dark.svg';
+      }
     } else {
       root.classList.remove('dark');
       localStorage.setItem('theme', 'light');
+      if (favicon) {
+        favicon.href = '/favicon-light.svg';
+      }
     }
   }, [isDark]);
 

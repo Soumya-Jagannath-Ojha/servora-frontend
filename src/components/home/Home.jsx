@@ -2,6 +2,7 @@ import React from 'react'
 import Login from '../login/Login'
 import { Link } from 'react-router-dom'
 import PageTransition from "../animation/PageTransition";
+import Logo from "../common/Logo";
 
 const Home = () => {
   return (
@@ -15,22 +16,14 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 relative">
           {/* Background Glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-blue-500/10 blur-[120px] rounded-full -z-10 animate-pulse" />
-          
+
           <div className="max-w-4xl mx-auto text-center">
             {/* Central 3D icon */}
-            {/* Central 3D icon */}
-            <div className="inline-flex items-center justify-center mb-8 animate-scale-in">
-              <div className="w-20 h-20 rounded-2xl bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-white/10 shadow-lg flex items-center justify-center gap-1 p-2 rotate-[-2deg] hover:rotate-0 transition-all duration-300 group backdrop-blur-sm">
-                <div className="grid grid-cols-2 gap-1">
-                  <div className="w-6 h-6 rounded-md bg-gray-900 dark:bg-white force-white group-hover:scale-110 transition-transform" />
-                  <div className="w-6 h-6 rounded-md bg-gray-900 dark:bg-white force-white group-hover:scale-110 transition-transform" style={{ transitionDelay: '50ms' }} />
-                  <div className="w-6 h-6 rounded-md bg-blue-400 group-hover:scale-110 transition-transform" style={{ transitionDelay: '100ms' }} />
-                  <div className="w-6 h-6 rounded-md bg-blue-500 group-hover:scale-110 transition-transform" style={{ transitionDelay: '150ms' }} />
-                </div>
-              </div>
+            <div className="flex justify-center mb-8 animate-scale-in">
+              <Logo iconOnly size="xl" />
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-gray-900 dark:text-white mb-4 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
               Think, plan, and track
             </h1>
             <p className="text-2xl sm:text-3xl text-gray-500 dark:text-gray-400 font-medium mb-2 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
@@ -92,7 +85,7 @@ const Home = () => {
         <div className="max-w-6xl mx-auto px-4 mt-20 grid md:grid-cols-2 gap-6">
           {/* Today's tasks card */}
           <div className="bg-white dark:bg-gray-800/80 rounded-2xl shadow-lg border border-gray-200/80 dark:border-white/10 p-6 hover:shadow-xl transition-shadow animate-slide-up" style={{ animationDelay: '0.3s' }}>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Today&apos;s tasks</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Today&apos;s tasks</h3>
             <div className="space-y-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -125,19 +118,19 @@ const Home = () => {
 
           {/* Project Health card */}
           <div className="bg-white dark:bg-gray-800/80 rounded-2xl shadow-lg border border-gray-200/80 dark:border-white/10 p-6 hover:shadow-xl transition-shadow animate-slide-up" style={{ animationDelay: '0.35s' }}>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Project Health</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Project Health</h3>
             <div className="space-y-3">
               <div className="flex items-center justify-between p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                 <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">Design Phase</span>
-                <span className="px-2 py-1 rounded-md bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider">On Track</span>
+                <span className="px-2 py-1 rounded-md bg-emerald-500 text-white text-[10px] font-semibold uppercase tracking-wider">On Track</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded-xl bg-amber-500/10 border border-amber-500/20">
                 <span className="text-sm font-medium text-amber-700 dark:text-amber-400">Development</span>
-                <span className="px-2 py-1 rounded-md bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider">At Risk</span>
+                <span className="px-2 py-1 rounded-md bg-amber-500 text-white text-[10px] font-semibold uppercase tracking-wider">At Risk</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded-xl bg-blue-500/10 border border-blue-500/20">
                 <span className="text-sm font-medium text-blue-700 dark:text-blue-400">QA Testing</span>
-                <span className="px-2 py-1 rounded-md bg-blue-500 text-white text-[10px] font-bold uppercase tracking-wider">Review</span>
+                <span className="px-2 py-1 rounded-md bg-blue-500 text-white text-[10px] font-semibold uppercase tracking-wider">Review</span>
               </div>
             </div>
           </div>
@@ -164,7 +157,7 @@ const Home = () => {
                       <stop offset="100%" stopColor="#6366f1" stopOpacity="0.5" />
                     </linearGradient>
                   </defs>
-                  <path d="M 80,80 C 140,30 190,130 250,80" stroke="url(#conn-grad)" strokeWidth="1.5" strokeDasharray="5 4" fill="none"/>
+                  <path d="M 80,80 C 140,30 190,130 250,80" stroke="url(#conn-grad)" strokeWidth="1.5" strokeDasharray="5 4" fill="none" />
                 </svg>
                 {/* Terminal card */}
                 <div className="w-[38%] bg-gray-50 rounded-2xl p-4 border border-gray-200 shadow-md text-[9px] font-mono space-y-1.5 z-10 shrink-0">
@@ -179,15 +172,15 @@ const Home = () => {
                   </svg>
                 </div>
                 {/* Status card */}
-                <div className="w-[38%] bg-gray-50 rounded-2xl p-4 border border-gray-200 shadow-md text-[9px] font-bold text-gray-700 flex flex-col items-center justify-center gap-1.5 z-10 text-center shrink-0">
+                <div className="w-[38%] bg-gray-50 rounded-2xl p-4 border border-gray-200 shadow-md text-[9px] font-semibold text-gray-700 flex flex-col items-center justify-center gap-1.5 z-10 text-center shrink-0">
                   <span className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center">
-                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                   </span>
                   <span className="text-[8px] text-gray-500 font-semibold mt-0.5">All systems live ✨</span>
                 </div>
               </div>
               <div className="space-y-2 mt-auto">
-                <h3 className="text-lg font-bold text-gray-900">Real-time tracking</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Real-time tracking</h3>
                 <p className="text-xs text-gray-500 font-medium leading-relaxed max-w-sm">
                   Monitor project progress and team activity live — no refresh needed.
                 </p>
@@ -197,7 +190,7 @@ const Home = () => {
             {/* Card 2: Smart workflow (2 cols) */}
             <div className="md:col-span-2 bg-white border border-gray-200/80 rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden min-h-[380px]">
               <div className="space-y-2 shrink-0">
-                <h3 className="text-lg font-bold text-gray-900">Smart workflow</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Smart workflow</h3>
                 <p className="text-xs text-gray-500 font-medium leading-relaxed">
                   Automate repetitive steps and keep your team focused on what matters.
                 </p>
@@ -227,7 +220,7 @@ const Home = () => {
             {/* Card 3: Global edge hosting (2 cols) */}
             <div className="md:col-span-2 bg-white border border-gray-200/80 rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden relative min-h-[380px]">
               <div className="space-y-2 z-10 shrink-0">
-                <h3 className="text-lg font-bold text-gray-900">Global edge hosting</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Global edge hosting</h3>
                 <p className="text-xs text-gray-500 font-medium leading-relaxed">
                   Your PMMS data stays fast and available — hosted across the globe.
                 </p>
@@ -288,7 +281,7 @@ const Home = () => {
             {/* Card 4: Insightful reports (3 cols) */}
             <div className="md:col-span-3 bg-white border border-gray-200/80 rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden relative min-h-[380px]">
               <div className="space-y-2 shrink-0">
-                <h3 className="text-lg font-bold text-gray-900">Insightful reports</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Insightful reports</h3>
                 <p className="text-xs text-gray-500 font-medium leading-relaxed max-w-sm">
                   Generate detailed reports on project performance, team productivity, and budget usage.
                 </p>
@@ -314,7 +307,7 @@ const Home = () => {
                         <div className={`h-1.5 w-full rounded-full ${s.color} overflow-hidden`}>
                           <div className={`h-full rounded-full ${s.bar}`} style={{ width: '65%' }} />
                         </div>
-                        <p className="text-[10px] font-bold text-gray-700 mt-1">{s.val}</p>
+                        <p className="text-[10px] font-semibold text-gray-700 mt-1">{s.val}</p>
                       </div>
                     </div>
                   ))}
@@ -330,7 +323,7 @@ const Home = () => {
       <section className="py-20 px-4">
         <div className="max-w-3xl mx-auto text-center">
           <div className="bg-white dark:bg-gray-800/80 rounded-2xl border border-gray-200/80 dark:border-white/10 p-12 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">Ready to transform your projects?</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-4">Ready to transform your projects?</h2>
             <p className="text-gray-500 dark:text-gray-300 mb-8">
               Join thousands of teams already using Servora. Start your free trial today.
             </p>

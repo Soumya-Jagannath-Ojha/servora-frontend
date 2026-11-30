@@ -7,14 +7,14 @@ const ProjectCard = ({ project, onClick }) => (
         <span className={`material-symbols-outlined ${project.iconColor} text-2xl`}>{project.icon}</span>
       </div>
       <span className={`px-3 py-1 text-[9px] font-black rounded-full uppercase tracking-widest border border-white/5 ${project.statusColor === 'emerald' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
-          project.statusColor === 'amber' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 'bg-gray-500/10 text-gray-400 border-gray-500/20'
+        project.statusColor === 'amber' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 'bg-gray-500/10 text-gray-400 border-gray-500/20'
         }`}>
         {project.status}
       </span>
     </div>
 
     <div>
-      <h4 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">{project.name}</h4>
+      <h4 className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">{project.name}</h4>
       <p className="text-xs text-gray-400 mt-2 font-medium leading-relaxed line-clamp-2">{project.description}</p>
     </div>
 
@@ -37,7 +37,7 @@ const ProjectCard = ({ project, onClick }) => (
           <img key={idx} className="w-8 h-8 rounded-full border-2 border-white dark:border-[#161432] shadow-sm object-cover" src={m.avatar} alt="Member" />
         ))}
         {project.extraMembers > 0 && (
-          <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-[10px] font-bold text-gray-400 border-2 border-white dark:border-[#161432] shadow-sm">+{project.extraMembers}</div>
+          <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-[10px] font-semibold text-gray-400 border-2 border-white dark:border-[#161432] shadow-sm">+{project.extraMembers}</div>
         )}
       </div>
       <div className={`flex items-center gap-1.5 text-[11px] font-black ${project.indicatorColor}`}>

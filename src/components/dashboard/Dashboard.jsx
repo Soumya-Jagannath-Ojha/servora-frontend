@@ -80,23 +80,23 @@ const Dashboard = () => {
 
   return (
     <div className="flex min-h-screen bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-dark)] text-gray-900 dark:text-white font-geist transition-all duration-700 ease-in-out overflow-x-hidden">
-      
+
       {/* Sidebar Navigation */}
-      <Sidebar 
-        activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
-        isSidebarOpen={isSidebarOpen} 
-        toggleSidebar={toggleSidebar} 
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        isSidebarOpen={isSidebarOpen}
+        toggleSidebar={toggleSidebar}
       />
 
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 min-h-screen transition-all duration-700 lg:ml-72">
         {/* Top App Bar */}
-        <Header 
-          toggleSidebar={toggleSidebar} 
-          isDark={isDark} 
-          toggleTheme={toggleTheme} 
-          handleLogout={handleLogout} 
+        <Header
+          toggleSidebar={toggleSidebar}
+          isDark={isDark}
+          toggleTheme={toggleTheme}
+          handleLogout={handleLogout}
         />
 
         {/* Dashboard Body */}
@@ -127,7 +127,7 @@ const Dashboard = () => {
           ) : (
             <div className="flex flex-col items-center justify-center py-20 text-gray-400">
               <span className="material-symbols-outlined text-6xl mb-4 animate-float">construction</span>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{activeTab} Section</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">{activeTab} Section</h2>
               <p className="text-sm text-center max-w-md">Our engineers are working hard to prepare this module for flight. Please check back shortly.</p>
             </div>
           )}
@@ -163,26 +163,26 @@ const DashboardSkeleton = () => {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-10">
         <div className="xl:col-span-2 space-y-10">
           <section>
-             <div className="flex justify-between items-center mb-6">
-               <div className="h-6 w-40 skeleton rounded-lg"></div>
-               <div className="h-4 w-24 skeleton rounded-lg"></div>
-             </div>
-             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-               {[...Array(3)].map((_, i) => (
-                 <div key={i} className="glass-card p-6 rounded-[32px] space-y-4 h-[180px] border border-gray-200 dark:border-white/10">
-                   <div className="flex justify-between items-start">
-                     <div className="w-12 h-12 skeleton rounded-2xl"></div>
-                     <div className="h-5 w-16 skeleton rounded-lg"></div>
-                   </div>
-                   <div className="space-y-3 mt-4">
-                     <div className="h-5 w-3/4 skeleton rounded-lg"></div>
-                     <div className="h-4 w-full skeleton rounded-lg"></div>
-                   </div>
-                 </div>
-               ))}
-             </div>
+            <div className="flex justify-between items-center mb-6">
+              <div className="h-6 w-40 skeleton rounded-lg"></div>
+              <div className="h-4 w-24 skeleton rounded-lg"></div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[...Array(3)].map((_, i) => (
+                <div key={i} className="glass-card p-6 rounded-[32px] space-y-4 h-[180px] border border-gray-200 dark:border-white/10">
+                  <div className="flex justify-between items-start">
+                    <div className="w-12 h-12 skeleton rounded-2xl"></div>
+                    <div className="h-5 w-16 skeleton rounded-lg"></div>
+                  </div>
+                  <div className="space-y-3 mt-4">
+                    <div className="h-5 w-3/4 skeleton rounded-lg"></div>
+                    <div className="h-4 w-full skeleton rounded-lg"></div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
-          
+
           <section className="glass-card p-8 rounded-[32px] space-y-6 border border-gray-200 dark:border-white/10">
             <div className="flex justify-between items-center">
               <div className="space-y-3">
@@ -202,14 +202,14 @@ const DashboardSkeleton = () => {
             <div className="space-y-6 mt-6">
               <div className="h-4 w-full skeleton rounded-lg"></div>
               {[...Array(4)].map((_, i) => (
-                 <div key={i} className="flex justify-between items-center space-x-4">
-                    <div className="space-y-2 flex-1">
-                      <div className="h-4 w-3/4 skeleton rounded-lg"></div>
-                      <div className="h-3 w-1/2 skeleton rounded-lg"></div>
-                    </div>
-                    <div className="h-6 w-16 skeleton rounded-lg"></div>
-                    <div className="w-5 h-5 rounded-full skeleton"></div>
-                 </div>
+                <div key={i} className="flex justify-between items-center space-x-4">
+                  <div className="space-y-2 flex-1">
+                    <div className="h-4 w-3/4 skeleton rounded-lg"></div>
+                    <div className="h-3 w-1/2 skeleton rounded-lg"></div>
+                  </div>
+                  <div className="h-6 w-16 skeleton rounded-lg"></div>
+                  <div className="w-5 h-5 rounded-full skeleton"></div>
+                </div>
               ))}
             </div>
           </section>
@@ -224,15 +224,15 @@ const DashboardSkeleton = () => {
 
 const MainDashboardView = ({ onSeeAllProjects, currentUser, projects = [] }) => {
   const displayName = currentUser?.fullName?.split(" ")[0] || currentUser?.username || "User";
-  
+
   // Calculate dynamic stats
   const activeProjectsCount = projects.length;
-  
+
   const averageProgress = projects.length > 0
     ? Math.round(projects.reduce((acc, item) => {
-        const p = item.project || item;
-        return acc + (p.progress || 0);
-      }, 0) / projects.length)
+      const p = item.project || item;
+      return acc + (p.progress || 0);
+    }, 0) / projects.length)
     : 0;
 
   // Map first 3 projects to Recent Projects section
@@ -257,11 +257,11 @@ const MainDashboardView = ({ onSeeAllProjects, currentUser, projects = [] }) => 
     <div className="space-y-10">
       {/* Welcome Header */}
       <div className="space-y-4">
-        <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight">Welcome back, {displayName}!</h2>
+        <h2 className="text-3xl md:text-4xl font-semibold dark:text-white tracking-tight">Welcome back, {displayName}!</h2>
         <div className="flex items-center gap-3 bg-blue-500/5 border border-blue-500/10 p-4 rounded-2xl w-fit">
           <span className="material-symbols-outlined text-blue-500">info</span>
           <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-            {activeProjectsCount > 0 
+            {activeProjectsCount > 0
               ? `You have ${activeProjectsCount} active project${activeProjectsCount > 1 ? 's' : ''} in your workspace today.`
               : "Create your first project to get started."}
           </p>
@@ -281,8 +281,8 @@ const MainDashboardView = ({ onSeeAllProjects, currentUser, projects = [] }) => 
         <div className="xl:col-span-2 space-y-10">
           <section>
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-black text-gray-900 dark:text-white">Recent Projects</h3>
-              <button onClick={onSeeAllProjects} className="text-sm font-bold text-blue-600 hover:underline">View all projects</button>
+              <h3 className="text-xl font-semibold dark:text-white">Recent Projects</h3>
+              <button onClick={onSeeAllProjects} className="text-sm font-semibold text-blue-600 hover:underline">View all projects</button>
             </div>
             {recentProjects.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -303,7 +303,7 @@ const MainDashboardView = ({ onSeeAllProjects, currentUser, projects = [] }) => 
             ) : (
               <div className="flex flex-col items-center justify-center py-10 text-gray-400 border border-dashed border-gray-100 dark:border-white/5 rounded-3xl">
                 <span className="material-symbols-outlined text-4xl mb-2">folder_open</span>
-                <p className="text-xs font-bold">No projects created yet.</p>
+                <p className="text-xs font-semibold">No projects created yet.</p>
               </div>
             )}
           </section>
@@ -311,8 +311,8 @@ const MainDashboardView = ({ onSeeAllProjects, currentUser, projects = [] }) => 
           <section className="glass-card p-8 rounded-[32px] space-y-6">
             <div className="flex justify-between items-center">
               <div>
-                <h3 className="text-xl font-black text-gray-900 dark:text-white">System Load</h3>
-                <p className="text-xs text-gray-400 mt-1 font-bold">Real-time resource allocation monitoring.</p>
+                <h3 className="text-xl font-semibold dark:text-white">System Load</h3>
+                <p className="text-xs text-gray-400 mt-1 font-semibold">Real-time resource allocation monitoring.</p>
               </div>
               <span className="material-symbols-outlined text-gray-400">more_horiz</span>
             </div>
@@ -330,7 +330,7 @@ const MainDashboardView = ({ onSeeAllProjects, currentUser, projects = [] }) => 
         <div className="space-y-10">
           <section className="glass-card p-8 rounded-[32px] space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="text-xl font-black text-gray-900 dark:text-white">Recent Tasks</h3>
+              <h3 className="text-xl font-semibold dark:text-white">Recent Tasks</h3>
               <span className="material-symbols-outlined text-gray-400 cursor-pointer">filter_list</span>
             </div>
             <div className="space-y-5">
@@ -342,8 +342,8 @@ const MainDashboardView = ({ onSeeAllProjects, currentUser, projects = [] }) => 
               {taskData.map(task => (
                 <div key={task.id} className="grid grid-cols-3 items-center group">
                   <div className="space-y-1">
-                    <p className="text-xs font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors cursor-pointer">{task.name}</p>
-                    <p className="text-[9px] text-gray-400 font-bold uppercase tracking-tight">Due {task.due}</p>
+                    <p className="text-xs font-semibold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors cursor-pointer">{task.name}</p>
+                    <p className="text-[9px] text-gray-400 font-semibold uppercase tracking-tight">Due {task.due}</p>
                   </div>
                   <div className="flex justify-center">
                     <span className={`px-2 py-0.5 rounded-md text-[9px] font-black uppercase ${task.priorityColor}`}>{task.priority}</span>

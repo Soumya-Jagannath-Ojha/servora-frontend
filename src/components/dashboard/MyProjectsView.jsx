@@ -114,14 +114,14 @@ const ProjectCard = ({ project }) => (
         <span className={`material-symbols-outlined ${project.iconColor} text-2xl`}>{project.icon}</span>
       </div>
       <span className={`px-3 py-1 text-[9px] font-black rounded-full uppercase tracking-widest border border-white/5 ${project.statusColor === 'emerald' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
-          project.statusColor === 'amber' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 'bg-gray-500/10 text-gray-400 border-gray-500/20'
+        project.statusColor === 'amber' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 'bg-gray-500/10 text-gray-400 border-gray-500/20'
         }`}>
         {project.status}
       </span>
     </div>
 
     <div>
-      <h4 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">{project.name}</h4>
+      <h4 className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">{project.name}</h4>
       <p className="text-xs text-gray-400 mt-2 font-medium leading-relaxed line-clamp-2">{project.description}</p>
     </div>
 
@@ -144,7 +144,7 @@ const ProjectCard = ({ project }) => (
           <img key={idx} className="w-8 h-8 rounded-full border-2 border-white dark:border-[#161432] shadow-sm object-cover" src={m.avatar} alt="Member" />
         ))}
         {project.extraMembers > 0 && (
-          <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-[10px] font-bold text-gray-400 border-2 border-white dark:border-[#161432] shadow-sm">+{project.extraMembers}</div>
+          <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-[10px] font-semibold text-gray-400 border-2 border-white dark:border-[#161432] shadow-sm">+{project.extraMembers}</div>
         )}
       </div>
       <div className={`flex items-center gap-1.5 text-[11px] font-black ${project.indicatorColor}`}>
@@ -172,18 +172,18 @@ const LargeProjectCard = ({ project }) => (
       </div>
 
       <div>
-        <h4 className="text-xl md:text-2xl font-black text-gray-900 dark:text-white tracking-tight">{project.name}</h4>
+        <h4 className="text-xl md:text-2xl font-semibold dark:text-white tracking-tight">{project.name}</h4>
         <p className="text-sm text-gray-400 mt-4 leading-relaxed font-medium">{project.description}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-6 md:gap-10 pt-4">
         <div>
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Team Size</p>
-          <p className="text-base md:text-lg font-bold text-gray-900 dark:text-white">{project.membersCount} Leads</p>
+          <p className="text-base md:text-lg font-semibold text-gray-900 dark:text-white">{project.membersCount} Leads</p>
         </div>
         <div>
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Due Date</p>
-          <p className="text-base md:text-lg font-bold text-gray-900 dark:text-white">{project.dueDate}</p>
+          <p className="text-base md:text-lg font-semibold text-gray-900 dark:text-white">{project.dueDate}</p>
         </div>
       </div>
     </div>
@@ -213,7 +213,7 @@ const LargeProjectCard = ({ project }) => (
         ></circle>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white">{project.progress}%</span>
+        <span className="text-3xl md:text-4xl font-semibold dark:text-white">{project.progress}%</span>
         <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Done</span>
       </div>
       <div className={`mt-4 md:mt-6 flex items-center gap-2 text-[11px] font-black ${project.indicatorColor}`}>
@@ -247,17 +247,16 @@ const ProjectsTableView = ({ displayProjects }) => (
                     <span className={`material-symbols-outlined ${project.iconColor} text-lg`}>{project.icon}</span>
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-gray-900 dark:text-white leading-tight">{project.name}</h4>
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">{project.name}</h4>
                     <p className="text-[10px] text-gray-400 mt-1 line-clamp-1 max-w-xs">{project.description}</p>
                   </div>
                 </div>
               </td>
               <td className="py-5 px-6">
-                <span className={`px-2.5 py-0.5 text-[9px] font-black rounded-full uppercase tracking-widest border border-white/5 ${
-                  project.status === 'COMPLETED' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
+                <span className={`px-2.5 py-0.5 text-[9px] font-black rounded-full uppercase tracking-widest border border-white/5 ${project.status === 'COMPLETED' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
                   project.status === 'ON HOLD' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' :
-                  'bg-blue-500/10 text-blue-500 border-blue-500/20'
-                }`}>
+                    'bg-blue-500/10 text-blue-500 border-blue-500/20'
+                  }`}>
                   {project.status}
                 </span>
               </td>
@@ -269,7 +268,7 @@ const ProjectsTableView = ({ displayProjects }) => (
                       style={{ width: `${project.progress}%` }}
                     ></div>
                   </div>
-                  <span className="text-[11px] font-black text-gray-900 dark:text-white">{project.progress}%</span>
+                  <span className="text-[11px] font-semibold dark:text-white">{project.progress}%</span>
                 </div>
               </td>
               <td className="py-5 px-6 text-xs text-gray-500 dark:text-gray-400 font-medium">
@@ -281,7 +280,7 @@ const ProjectsTableView = ({ displayProjects }) => (
                     <img key={idx} className="w-6 h-6 rounded-full border border-white dark:border-[#161432] object-cover" src={m.avatar} alt="Member" />
                   ))}
                   {project.extraMembers > 0 && (
-                    <div className="w-6 h-6 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-[9px] font-bold text-gray-400 border border-white dark:border-[#161432]">+{project.extraMembers}</div>
+                    <div className="w-6 h-6 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-[9px] font-semibold text-gray-400 border border-white dark:border-[#161432]">+{project.extraMembers}</div>
                   )}
                 </div>
               </td>
@@ -302,7 +301,7 @@ const MyProjectsView = () => {
   const dispatch = useDispatch();
   const currentUser = useSelector((state) => state.auth.user);
   const { projects = [], loading = false } = useSelector((state) => state.projects || {});
-  
+
   const [viewType, setViewType] = useState("grid"); // "grid" or "list"
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [projectName, setProjectName] = useState("");
@@ -380,7 +379,7 @@ const MyProjectsView = () => {
         }
       };
       fetchMembers();
-      
+
       // Reset all defaults
       setProjectName("");
       setProjectDesc("");
@@ -410,10 +409,10 @@ const MyProjectsView = () => {
       setNewPenaltyDate("");
       setNewPenaltyImposedBy("");
       setNewPenaltyRemarks("");
-      
+
       setFormErrors({});
       setCurrentStep(1);
-      
+
       setStartDate("");
       setEndDate("");
     }
@@ -520,7 +519,7 @@ const MyProjectsView = () => {
         errors.clientEmail = "Invalid email format";
       }
     }
-    
+
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -564,7 +563,7 @@ const MyProjectsView = () => {
       };
 
       const resultAction = await dispatch(createProject(payload));
-      
+
       if (createProject.fulfilled.match(resultAction)) {
         toast.success("Project created successfully!");
         setCreateModalOpen(false);
@@ -591,13 +590,13 @@ const MyProjectsView = () => {
     const p = item.project || item;
     const isCompleted = p.status === "Completed";
     const isOnHold = p.status === "On Hold";
-    
+
     const count = p.members || 1;
     const membersList = Array.from({ length: Math.min(count, 3) }, (_, idx) => ({
       id: idx,
       avatar: avatarUrls[idx % avatarUrls.length]
     }));
-    
+
     return {
       id: p._id,
       name: p.name,
@@ -625,7 +624,7 @@ const MyProjectsView = () => {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-gray-400">
         <div className="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
-        <p className="mt-4 text-xs font-bold uppercase tracking-widest animate-pulse">Loading Projects...</p>
+        <p className="mt-4 text-xs font-semibold uppercase tracking-widest animate-pulse">Loading Projects...</p>
       </div>
     );
   }
@@ -635,30 +634,28 @@ const MyProjectsView = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center justify-between w-full sm:w-auto">
           <div>
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight">My Projects</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">My Projects</h2>
             <div className="flex items-center gap-2 mt-1">
               <span className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-              <p className="text-[11px] text-gray-500 font-bold">{displayProjects.length} Active Projects</p>
+              <p className="text-[11px] text-gray-500 font-semibold">{displayProjects.length} Active Projects</p>
             </div>
           </div>
           <div className="flex sm:hidden bg-gray-100 dark:bg-white/5 p-1 rounded-xl h-10 items-center">
-            <button 
+            <button
               onClick={() => setViewType("grid")}
-              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "grid" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${viewType === "grid"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-base">grid_view</span>
             </button>
-            <button 
+            <button
               onClick={() => setViewType("list")}
-              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "list" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-3 rounded-lg flex items-center justify-center transition-all ${viewType === "list"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-base">list</span>
             </button>
@@ -667,16 +664,16 @@ const MyProjectsView = () => {
 
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-start sm:justify-end">
           <div className="grid grid-cols-2 sm:flex gap-3 w-full sm:w-auto">
-            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
+            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
               <span>Status: All</span>
               <span className="material-symbols-outlined text-sm">expand_more</span>
             </button>
-            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
+            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
               <span>Category: All</span>
               <span className="material-symbols-outlined text-sm">expand_more</span>
             </button>
           </div>
-          <button 
+          <button
             onClick={() => setCreateModalOpen(true)}
             className="h-11 px-4 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase rounded-2xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md shadow-blue-500/20 shrink-0"
           >
@@ -684,23 +681,21 @@ const MyProjectsView = () => {
             <span>Create Project</span>
           </button>
           <div className="hidden sm:flex bg-gray-100 dark:bg-white/5 p-1 rounded-xl h-11 items-center">
-            <button 
+            <button
               onClick={() => setViewType("grid")}
-              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "grid" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${viewType === "grid"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-lg">grid_view</span>
             </button>
-            <button 
+            <button
               onClick={() => setViewType("list")}
-              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${
-                viewType === "list" 
-                  ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white" 
-                  : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              className={`h-full px-4 rounded-lg flex items-center justify-center transition-all ${viewType === "list"
+                ? "bg-white dark:bg-white/10 shadow-sm text-gray-900 dark:text-white"
+                : "text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
             >
               <span className="material-symbols-outlined text-lg">list</span>
             </button>
@@ -721,7 +716,7 @@ const MyProjectsView = () => {
       ) : (
         <div className="flex flex-col items-center justify-center py-20 text-gray-400 border border-dashed border-gray-100 dark:border-white/5 rounded-3xl">
           <span className="material-symbols-outlined text-6xl mb-4 animate-float">folder_open</span>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">No Projects Found</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">No Projects Found</h2>
           <p className="text-xs text-center max-w-xs mt-1 text-gray-400">Get started by setting up a project in your workspace.</p>
         </div>
       )}
@@ -729,15 +724,15 @@ const MyProjectsView = () => {
       {/* Create Project Modal */}
       {createModalOpen && createPortal(
         <div className="fixed inset-0 z-[100] flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm overflow-hidden font-sans">
-          <div className="w-full max-w-2xl bg-white dark:bg-[#121124] rounded-[32px] border border-gray-100 dark:border-white/5 shadow-2xl animate-scale-in relative my-auto flex flex-col overflow-y-auto" style={{maxHeight: 'min(90vh, 800px)', overscrollBehavior: 'contain'}}>
-            
+          <div className="w-full max-w-2xl bg-white dark:bg-[#121124] rounded-[32px] border border-gray-100 dark:border-white/5 shadow-2xl animate-scale-in relative my-auto flex flex-col overflow-y-auto" style={{ maxHeight: 'min(90vh, 800px)', overscrollBehavior: 'contain' }}>
+
             {/* Sticky Modal Header */}
             <div className="flex justify-between items-center border-b border-gray-100 dark:border-white/5 pb-4 px-8 pt-8 shrink-0">
               <div>
-                <h3 className="text-xl font-black text-gray-900 dark:text-white">Create New Project</h3>
-                <p className="text-xs text-gray-400 font-bold mt-0.5">Fill in workspace project parameters</p>
+                <h3 className="text-xl font-semibold dark:text-white">Create New Project</h3>
+                <p className="text-xs text-gray-400 font-semibold mt-0.5">Fill in workspace project parameters</p>
               </div>
-              <button 
+              <button
                 onClick={() => setCreateModalOpen(false)}
                 className="p-1.5 text-gray-400 hover:text-gray-955 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-xl transition-all"
               >
@@ -749,17 +744,17 @@ const MyProjectsView = () => {
             <div className="relative flex justify-between items-start w-full px-12 pt-4 pb-6 select-none shrink-0">
               {/* Connector Progress Line */}
               <div className="absolute top-[34px] left-[65px] right-[65px] h-[3px] bg-gray-100 dark:bg-white/5 z-0 rounded-full" />
-              <div 
-                className="absolute top-[34px] left-[65px] h-[3px] bg-[#5c53ff] z-0 transition-all duration-300 rounded-full" 
+              <div
+                className="absolute top-[34px] left-[65px] h-[3px] bg-[#5c53ff] z-0 transition-all duration-300 rounded-full"
                 style={{ width: `calc(${((currentStep - 1) / 3) * 100}% - 4px)` }}
               />
-              
+
               {/* Stepper buttons */}
               {steps.map((step, idx) => {
                 const stepNum = idx + 1;
                 const isActive = currentStep === stepNum;
                 const isCompleted = currentStep > stepNum;
-                
+
                 return (
                   <button
                     key={step.id}
@@ -772,11 +767,10 @@ const MyProjectsView = () => {
                     }}
                     className="relative z-10 flex flex-col items-center focus:outline-none w-20"
                   >
-                    <div className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
-                      isCompleted || isActive 
-                        ? "bg-[#5c53ff] text-white shadow-md shadow-[#5c53ff]/30" 
-                        : "bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-400"
-                    }`}>
+                    <div className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${isCompleted || isActive
+                      ? "bg-[#5c53ff] text-white shadow-md shadow-[#5c53ff]/30"
+                      : "bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-400"
+                      }`}>
                       {isCompleted ? (
                         <span className="material-symbols-outlined text-sm font-black select-none">check</span>
                       ) : isActive ? (
@@ -785,9 +779,8 @@ const MyProjectsView = () => {
                         <div className="w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-white/20" />
                       )}
                     </div>
-                    <span className={`text-[9px] font-black mt-2 uppercase tracking-widest text-center transition-colors ${
-                      isActive ? "text-[#5c53ff]" : isCompleted ? "text-gray-700 dark:text-gray-300" : "text-gray-400"
-                    }`}>
+                    <span className={`text-[9px] font-black mt-2 uppercase tracking-widest text-center transition-colors ${isActive ? "text-[#5c53ff]" : isCompleted ? "text-gray-700 dark:text-gray-300" : "text-gray-400"
+                      }`}>
                       {step.label}
                     </span>
                   </button>
@@ -797,14 +790,14 @@ const MyProjectsView = () => {
 
             {/* Form */}
             <form onSubmit={handleCreateProject} className="px-8 pb-8">
-                {/* Tab 1: General Info */}
-                {currentStep === 1 && (
+              {/* Tab 1: General Info */}
+              {currentStep === 1 && (
                 <div className="space-y-4 animate-fade-in-up">
-                  <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">General Info</h4>
+                  <h4 className="text-xs font-semibold dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">General Info</h4>
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Project Name *</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       value={projectName}
                       onChange={(e) => {
                         setProjectName(e.target.value);
@@ -817,9 +810,8 @@ const MyProjectsView = () => {
                         }
                       }}
                       placeholder="e.g. Website Redesign"
-                      className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white ${
-                        formErrors.name ? 'border-red-500' : 'border-transparent'
-                      }`}
+                      className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white ${formErrors.name ? 'border-red-500' : 'border-transparent'
+                        }`}
                     />
                     {formErrors.name && <p className="text-[10px] text-red-500 pl-1">{formErrors.name}</p>}
                   </div>
@@ -827,21 +819,21 @@ const MyProjectsView = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Project Type</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={projectType}
                         onChange={(e) => setProjectType(e.target.value)}
                         placeholder="e.g. Software Development"
-                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Template</label>
-                      <select 
+                      <select
                         value={template}
                         onChange={(e) => setTemplate(e.target.value)}
-                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white shadow-sm"
+                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white shadow-sm"
                       >
                         <option value="none">None (Blank)</option>
                         <option value="scrum">Scrum (Sprints & Backlogs)</option>
@@ -853,10 +845,10 @@ const MyProjectsView = () => {
 
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Status</label>
-                    <select 
+                    <select
                       value={status}
                       onChange={(e) => setStatus(e.target.value)}
-                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white shadow-sm"
+                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white shadow-sm"
                     >
                       <option value="Active">Active</option>
                       <option value="Inactive">Inactive</option>
@@ -868,23 +860,23 @@ const MyProjectsView = () => {
 
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Description</label>
-                    <textarea 
+                    <textarea
                       value={projectDesc}
                       onChange={(e) => setProjectDesc(e.target.value)}
                       placeholder="Describe what this project is about..."
                       rows="2"
-                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white resize-none"
+                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white resize-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Project Updates / Notes</label>
-                    <textarea 
+                    <textarea
                       value={projectUpdates}
                       onChange={(e) => setProjectUpdates(e.target.value)}
                       placeholder="Add initial project updates, logs or progress details..."
                       rows="2"
-                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white resize-none"
+                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white resize-none"
                     />
                   </div>
                 </div>
@@ -893,12 +885,12 @@ const MyProjectsView = () => {
               {/* Tab 2: Team & Schedule */}
               {currentStep === 2 && (
                 <div className="space-y-4 animate-fade-in-up">
-                  <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">Team & Dates</h4>
+                  <h4 className="text-xs font-semibold dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">Team & Dates</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Start Date *</label>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={startDate}
                         onChange={(e) => {
                           setStartDate(e.target.value);
@@ -909,17 +901,16 @@ const MyProjectsView = () => {
                             return copy;
                           });
                         }}
-                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white ${
-                          formErrors.startDate ? 'border-red-500' : 'border-transparent'
-                        }`}
+                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white ${formErrors.startDate ? 'border-red-500' : 'border-transparent'
+                          }`}
                       />
                       {formErrors.startDate && <p className="text-[10px] text-red-500 pl-1">{formErrors.startDate}</p>}
                     </div>
 
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">End Date *</label>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={endDate}
                         onChange={(e) => {
                           setEndDate(e.target.value);
@@ -931,9 +922,8 @@ const MyProjectsView = () => {
                             });
                           }
                         }}
-                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white ${
-                          formErrors.endDate ? 'border-red-500' : 'border-transparent'
-                        }`}
+                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white ${formErrors.endDate ? 'border-red-500' : 'border-transparent'
+                          }`}
                       />
                       {formErrors.endDate && <p className="text-[10px] text-red-500 pl-1">{formErrors.endDate}</p>}
                     </div>
@@ -954,9 +944,8 @@ const MyProjectsView = () => {
                             });
                           }
                         }}
-                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white ${
-                          formErrors.projectManager ? 'border-red-500' : 'border-transparent'
-                        }`}
+                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white ${formErrors.projectManager ? 'border-red-500' : 'border-transparent'
+                          }`}
                       >
                         {members.map((member) => (
                           <option key={member._id} value={member._id} className="dark:bg-[#121124]">
@@ -974,12 +963,12 @@ const MyProjectsView = () => {
 
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Departments (Comma-separated)</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={departments}
                         onChange={(e) => setDepartments(e.target.value)}
                         placeholder="e.g. Engineering, Design, QA"
-                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
                   </div>
@@ -991,7 +980,7 @@ const MyProjectsView = () => {
                       <select
                         value={newMemberId}
                         onChange={(e) => setNewMemberId(e.target.value)}
-                        className="flex-1 bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="flex-1 bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       >
                         <option value="">-- Select Member --</option>
                         {members.map((member) => (
@@ -1006,12 +995,12 @@ const MyProjectsView = () => {
                         placeholder="Role (e.g. Lead Dev)"
                         value={newMemberRole}
                         onChange={(e) => setNewMemberRole(e.target.value)}
-                        className="w-full sm:w-1/3 bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="w-full sm:w-1/3 bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <button
                         type="button"
                         onClick={addAssignedMember}
-                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl active:scale-95 transition-all uppercase"
+                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl active:scale-95 transition-all uppercase"
                       >
                         Assign
                       </button>
@@ -1020,7 +1009,7 @@ const MyProjectsView = () => {
                     {assignedMembersList.length > 0 && (
                       <div className="flex flex-wrap gap-2 pt-2">
                         {assignedMembersList.map((m, idx) => (
-                          <div key={idx} className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-500 rounded-full text-xs font-bold">
+                          <div key={idx} className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-500 rounded-full text-xs font-semibold">
                             <span>{m.fullName}: <span className="font-normal opacity-80">{m.role}</span></span>
                             <button
                               type="button"
@@ -1040,23 +1029,23 @@ const MyProjectsView = () => {
               {/* Tab 3: Client & Financials */}
               {currentStep === 3 && (
                 <div className="space-y-4 animate-fade-in-up">
-                  <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">Client & Budget</h4>
+                  <h4 className="text-xs font-semibold dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">Client & Budget</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Budget ($)</label>
-                      <input 
-                        type="number" 
+                      <input
+                        type="number"
                         value={budget}
                         onChange={(e) => setBudget(e.target.value)}
                         placeholder="e.g. 50000"
-                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Progress (%)</label>
-                      <input 
-                        type="number" 
+                      <input
+                        type="number"
                         value={progress}
                         onChange={(e) => {
                           setProgress(e.target.value);
@@ -1071,9 +1060,8 @@ const MyProjectsView = () => {
                         placeholder="0"
                         min="0"
                         max="100"
-                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white ${
-                          formErrors.progress ? 'border-red-500' : 'border-transparent'
-                        }`}
+                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white ${formErrors.progress ? 'border-red-500' : 'border-transparent'
+                          }`}
                       />
                       {formErrors.progress && <p className="text-[10px] text-red-500 pl-1">{formErrors.progress}</p>}
                     </div>
@@ -1081,20 +1069,20 @@ const MyProjectsView = () => {
 
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest pl-1">Client Name</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="Client contact person name"
-                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                      className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Client Email</label>
-                      <input 
-                        type="email" 
+                      <input
+                        type="email"
                         value={clientEmail}
                         onChange={(e) => {
                           setClientEmail(e.target.value);
@@ -1107,21 +1095,20 @@ const MyProjectsView = () => {
                           }
                         }}
                         placeholder="client@example.com"
-                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white ${
-                          formErrors.clientEmail ? 'border-red-500' : 'border-transparent'
-                        }`}
+                        className={`w-full bg-gray-50 dark:bg-white/5 border rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white ${formErrors.clientEmail ? 'border-red-500' : 'border-transparent'
+                          }`}
                       />
                       {formErrors.clientEmail && <p className="text-[10px] text-red-500 pl-1">{formErrors.clientEmail}</p>}
                     </div>
 
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Client Phone</label>
-                      <input 
-                        type="tel" 
+                      <input
+                        type="tel"
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
                         placeholder="+1 (555) 000-0000"
-                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-bold transition-all dark:text-white"
+                        className="w-full bg-gray-50 dark:bg-white/5 border border-transparent rounded-2xl px-5 py-3.5 focus:ring-2 focus:ring-blue-500/20 text-xs font-semibold transition-all dark:text-white"
                       />
                     </div>
                   </div>
@@ -1131,7 +1118,7 @@ const MyProjectsView = () => {
               {/* Tab 4: Vendors & Penalties */}
               {currentStep === 4 && (
                 <div className="space-y-6 animate-fade-in-up">
-                  <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">Vendors & Penalties</h4>
+                  <h4 className="text-xs font-semibold dark:text-white uppercase tracking-wider pl-1 border-b border-gray-100 dark:border-white/5 pb-2">Vendors & Penalties</h4>
                   {/* Vendors Sub-section */}
                   <div className="border border-gray-100 dark:border-white/5 rounded-2xl p-4 space-y-3 bg-gray-50/50 dark:bg-white/5">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block border-b border-gray-100 dark:border-white/5 pb-1">Stage Project Vendors</label>
@@ -1141,34 +1128,34 @@ const MyProjectsView = () => {
                         placeholder="Vendor Name"
                         value={newVendorName}
                         onChange={(e) => setNewVendorName(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <input
                         type="text"
                         placeholder="Location"
                         value={newVendorLocation}
                         onChange={(e) => setNewVendorLocation(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <input
                         type="text"
                         placeholder="GST Number"
                         value={newVendorGst}
                         onChange={(e) => setNewVendorGst(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <input
                         type="text"
                         placeholder="Details"
                         value={newVendorDetails}
                         onChange={(e) => setNewVendorDetails(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={addVendor}
-                      className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl active:scale-95 transition-all uppercase"
+                      className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl active:scale-95 transition-all uppercase"
                     >
                       + Add Vendor
                     </button>
@@ -1178,9 +1165,9 @@ const MyProjectsView = () => {
                         {vendorsList.map((v, idx) => (
                           <div key={idx} className="flex justify-between items-center bg-white dark:bg-[#121124] p-2.5 rounded-xl border border-gray-100 dark:border-white/5 text-xs">
                             <div className="dark:text-white">
-                              <span className="font-bold">{v.name}</span>
+                              <span className="font-semibold">{v.name}</span>
                               {v.location && <span className="text-gray-400"> ({v.location})</span>}
-                              {v.gstNumber && <p className="text-[10px] text-gray-500 font-bold">GST: {v.gstNumber}</p>}
+                              {v.gstNumber && <p className="text-[10px] text-gray-500 font-semibold">GST: {v.gstNumber}</p>}
                             </div>
                             <button
                               type="button"
@@ -1204,19 +1191,19 @@ const MyProjectsView = () => {
                         placeholder="Amount ($)"
                         value={newPenaltyAmount}
                         onChange={(e) => setNewPenaltyAmount(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <input
                         type="text"
                         placeholder="Reason"
                         value={newPenaltyReason}
                         onChange={(e) => setNewPenaltyReason(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <select
                         value={newPenaltyStatus}
                         onChange={(e) => setNewPenaltyStatus(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       >
                         <option value="Pending">Pending</option>
                         <option value="Paid">Paid</option>
@@ -1227,20 +1214,20 @@ const MyProjectsView = () => {
                         placeholder="Category"
                         value={newPenaltyCategory}
                         onChange={(e) => setNewPenaltyCategory(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <input
                         type="date"
                         value={newPenaltyDate}
                         onChange={(e) => setNewPenaltyDate(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                       <input
                         type="text"
                         placeholder="Imposed By"
                         value={newPenaltyImposedBy}
                         onChange={(e) => setNewPenaltyImposedBy(e.target.value)}
-                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                        className="bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                       />
                     </div>
                     <input
@@ -1248,12 +1235,12 @@ const MyProjectsView = () => {
                       placeholder="Remarks"
                       value={newPenaltyRemarks}
                       onChange={(e) => setNewPenaltyRemarks(e.target.value)}
-                      className="w-full bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-bold dark:text-white"
+                      className="w-full bg-white dark:bg-[#121124] border border-gray-100 dark:border-white/10 rounded-xl px-3 py-2 text-xs font-semibold dark:text-white"
                     />
                     <button
                       type="button"
                       onClick={addPenalty}
-                      className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl active:scale-95 transition-all uppercase"
+                      className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl active:scale-95 transition-all uppercase"
                     >
                       + Add Penalty
                     </button>
@@ -1263,8 +1250,8 @@ const MyProjectsView = () => {
                         {penaltiesList.map((p, idx) => (
                           <div key={idx} className="flex justify-between items-center bg-white dark:bg-[#121124] p-2.5 rounded-xl border border-gray-100 dark:border-white/5 text-xs">
                             <div className="dark:text-white">
-                              <span className="font-bold text-red-500">${p.amount}</span> - <span>{p.reason || "No Reason"}</span>
-                              <p className="text-[10px] text-gray-500 font-bold">Status: {p.status} | Imposed: {p.imposedBy || "N/A"}</p>
+                              <span className="font-semibold text-red-500">${p.amount}</span> - <span>{p.reason || "No Reason"}</span>
+                              <p className="text-[10px] text-gray-500 font-semibold">Status: {p.status} | Imposed: {p.imposedBy || "N/A"}</p>
                             </div>
                             <button
                               type="button"
@@ -1284,7 +1271,7 @@ const MyProjectsView = () => {
               {/* Action Buttons */}
               <div className="flex gap-4 pt-4 border-t border-gray-100 dark:border-white/5 shrink-0 mt-4">
                 {currentStep > 1 ? (
-                  <button 
+                  <button
                     type="button"
                     onClick={() => setCurrentStep(prev => prev - 1)}
                     className="flex-1 py-3.5 bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 font-black rounded-2xl transition-all active:scale-95 text-xs uppercase flex items-center justify-center gap-1.5"
@@ -1293,7 +1280,7 @@ const MyProjectsView = () => {
                     <span>Back</span>
                   </button>
                 ) : (
-                  <button 
+                  <button
                     type="button"
                     onClick={() => setCreateModalOpen(false)}
                     className="flex-1 py-3.5 bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 font-black rounded-2xl transition-all active:scale-95 text-xs uppercase"
@@ -1303,7 +1290,7 @@ const MyProjectsView = () => {
                 )}
 
                 {currentStep < 4 ? (
-                  <button 
+                  <button
                     type="button"
                     onClick={() => {
                       if (validateStep(currentStep)) {
@@ -1318,7 +1305,7 @@ const MyProjectsView = () => {
                     <span className="material-symbols-outlined text-sm">arrow_forward</span>
                   </button>
                 ) : (
-                  <button 
+                  <button
                     type="submit"
                     disabled={creating}
                     className="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-75 text-white font-black rounded-2xl transition-all active:scale-95 text-xs uppercase shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2"

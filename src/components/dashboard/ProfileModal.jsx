@@ -122,7 +122,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
   return createPortal(
     <div className="fixed inset-0 z-[100] flex justify-center items-start sm:items-center overflow-y-auto p-4 md:p-10">
       {/* Glass Backdrop */}
-      <div 
+      <div
         className="fixed inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-md transition-opacity duration-300"
         onClick={onClose}
       />
@@ -135,10 +135,10 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
         {/* Modal Header */}
         <div className="flex justify-between items-center px-8 pt-8 pb-4">
           <div>
-            <h3 className="text-xl font-black text-gray-900 dark:text-white">Profile Details</h3>
+            <h3 className="text-xl font-semibold dark:text-white">Profile Details</h3>
             <p className="text-xs text-gray-400 dark:text-gray-500 font-semibold mt-0.5">View and update your personal information</p>
           </div>
-          <button 
+          <button
             onClick={onClose}
             className="w-10 h-10 flex items-center justify-center text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 rounded-full transition-all"
           >
@@ -148,13 +148,13 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="px-8 pb-8 space-y-6">
-          
+
           {/* Avatar and Summary Info */}
           <div className="flex items-center gap-4 bg-gray-50 dark:bg-white/5 p-4 rounded-2xl">
             <div className="relative group cursor-pointer shrink-0" onClick={handleAvatarClick}>
-              <img 
+              <img
                 src={currentUser?.avatar?.url || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80"}
-                alt="Avatar" 
+                alt="Avatar"
                 className="w-16 h-16 rounded-full border border-gray-200 dark:border-white/10 object-cover group-hover:opacity-75 transition-opacity"
               />
               <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -170,15 +170,15 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
                 </div>
               )}
             </div>
-            <input 
-              type="file" 
-              ref={fileInputRef} 
-              onChange={handleAvatarChange} 
-              accept="image/*" 
-              className="hidden" 
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleAvatarChange}
+              accept="image/*"
+              className="hidden"
             />
             <div>
-              <h4 className="text-sm font-bold text-gray-900 dark:text-white">{currentUser?.fullName || currentUser?.username}</h4>
+              <h4 className="text-sm font-semibold text-gray-900 dark:text-white">{currentUser?.fullName || currentUser?.username}</h4>
               <p className="text-[10px] text-gray-400 dark:text-gray-400 font-extrabold uppercase tracking-wider mt-0.5 flex items-center gap-1.5">
                 <Shield size={10} className="text-blue-500" />
                 {currentUser?.isAdmin ? "Workspace Admin" : "Workspace Member"}
@@ -195,11 +195,11 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Email (Disabled) */}
             <div className="space-y-1.5 opacity-60">
-              <label className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Email Address</label>
+              <label className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Email Address</label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><Mail size={16} /></span>
-                <input 
-                  type="email" 
+                <input
+                  type="email"
                   value={currentUser?.email || ""}
                   disabled
                   title={currentUser?.email || ""}
@@ -210,11 +210,11 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
 
             {/* Username (Disabled) */}
             <div className="space-y-1.5 opacity-60">
-              <label className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Username</label>
+              <label className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Username</label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><User size={16} /></span>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   value={currentUser?.username || ""}
                   disabled
                   className="w-full bg-gray-100 dark:bg-white/5 border-none rounded-xl pl-11 pr-4 py-3 text-sm text-gray-500 dark:text-gray-400 cursor-not-allowed"
@@ -224,11 +224,11 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
 
             {/* Full Name */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Full Name</label>
+              <label className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Full Name</label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><User size={16} /></span>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
@@ -241,31 +241,30 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
 
             {/* Phone Number */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Phone Number</label>
+              <label className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Phone Number</label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><Phone size={16} /></span>
-                <input 
-                  type="tel" 
+                <input
+                  type="tel"
                   name="phoneNumber"
                   value={formData.phoneNumber}
                   onChange={handleChange}
                   placeholder="9876543210"
-                  className={`w-full bg-gray-50 dark:bg-white/5 rounded-xl pl-11 pr-4 py-3 text-sm focus:ring-2 text-gray-900 dark:text-white transition-all ${
-                    errors.phoneNumber 
-                      ? "border border-red-500 focus:ring-red-500/20" 
-                      : "border-none focus:ring-blue-500/20"
-                  }`}
+                  className={`w-full bg-gray-50 dark:bg-white/5 rounded-xl pl-11 pr-4 py-3 text-sm focus:ring-2 text-gray-900 dark:text-white transition-all ${errors.phoneNumber
+                    ? "border border-red-500 focus:ring-red-500/20"
+                    : "border-none focus:ring-blue-500/20"
+                    }`}
                 />
               </div>
             </div>
 
             {/* Country */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Country</label>
+              <label className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">Country</label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><Globe size={16} /></span>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   name="country"
                   value={formData.country}
                   onChange={handleChange}
@@ -277,11 +276,11 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
 
             {/* State */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">State</label>
+              <label className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-widest pl-1">State</label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><MapPin size={16} /></span>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   name="state"
                   value={formData.state}
                   onChange={handleChange}
@@ -294,17 +293,17 @@ const ProfileModal = ({ isOpen, onClose, currentUser }) => {
 
           {/* Action Buttons */}
           <div className="flex gap-4 pt-4">
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={onClose}
-              className="flex-1 bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 text-gray-900 dark:text-white py-3 rounded-2xl font-bold text-sm transition-all"
+              className="flex-1 bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 text-gray-900 dark:text-white py-3 rounded-2xl font-semibold text-sm transition-all"
             >
               Cancel
             </button>
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={loading}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:opacity-70 text-white py-3 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2"
+              className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:opacity-70 text-white py-3 rounded-2xl font-semibold text-sm transition-all flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>

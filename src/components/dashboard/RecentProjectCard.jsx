@@ -12,8 +12,8 @@ const RecentProjectCard = ({ name, desc, progress, status, statusColor, icon, ic
       </span>
     </div>
     <div>
-      <h4 className="text-sm font-black text-gray-900 dark:text-white">{name}</h4>
-      <p className="text-[10px] text-gray-400 font-bold mt-1 line-clamp-1">{desc}</p>
+      <h4 className="text-sm font-semibold dark:text-white">{name}</h4>
+      <p className="text-[10px] text-gray-400 font-semibold mt-1 line-clamp-1">{desc}</p>
     </div>
     <div className="flex items-center justify-between">
       <div className="flex -space-x-1.5">
@@ -26,7 +26,7 @@ const RecentProjectCard = ({ name, desc, progress, status, statusColor, icon, ic
           <circle className="text-gray-100 dark:text-white/5" cx="50%" cy="50%" r="40%" fill="transparent" stroke="currentColor" strokeWidth="2"></circle>
           <circle className="text-blue-500" cx="50%" cy="50%" r="40%" fill="transparent" stroke="currentColor" strokeWidth="2" strokeDasharray="100" strokeDashoffset={100 - progress}></circle>
         </svg>
-        <span className="absolute text-[7px] font-black text-gray-900 dark:text-white">{progress}%</span>
+        <span className="absolute text-[7px] font-semibold dark:text-white">{progress}%</span>
       </div>
     </div>
   </div>

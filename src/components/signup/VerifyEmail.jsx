@@ -8,7 +8,7 @@ const VerifyEmail = () => {
   const { verificationToken } = useParams();
   const navigate = useNavigate();
 
-  const [status, setStatus] = useState("idle"); 
+  const [status, setStatus] = useState("idle");
   // idle | verifying | success | error
   const [message, setMessage] = useState("");
 
@@ -35,7 +35,7 @@ const VerifyEmail = () => {
       setStatus("error");
       setMessage(
         error?.response?.data?.message ||
-          "Verification link expired or invalid"
+        "Verification link expired or invalid"
       );
     }
   };
@@ -53,7 +53,7 @@ const VerifyEmail = () => {
           {status === "success" && <span className="text-4xl">✅</span>}
           {status === "error" && <span className="text-4xl">❌</span>}
           {status === "idle" && (
-            <div className="h-12 w-12 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl">
+            <div className="h-12 w-12 rounded-xl bg-blue-600 text-white flex items-center justify-center font-semibold text-xl">
               <MdMarkEmailUnread />
             </div>
           )}

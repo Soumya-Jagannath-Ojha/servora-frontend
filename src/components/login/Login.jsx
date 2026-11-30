@@ -6,6 +6,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiUrl } from "../../utils/config";
+import Logo from "../common/Logo";
 
 
 const Login = () => {
@@ -40,7 +41,7 @@ const Login = () => {
 
       if (res.data.success === true) {
         toast.success(res.data.message || "Logged in successfully!");
-        
+
         try {
           const userRes = await axios.post(`${apiUrl}/api/v1/auth/current-user`, {}, { withCredentials: true });
           const user = userRes.data?.data?.user;
@@ -48,7 +49,7 @@ const Login = () => {
             dispatch(setUser(user));
           }
           const inviteToken = sessionStorage.getItem("inviteToken");
-          
+
           if (inviteToken) {
             sessionStorage.removeItem("inviteToken");
             navigate(`/workspace/invite/accept/${inviteToken}`);
@@ -61,7 +62,7 @@ const Login = () => {
           console.error(userErr);
           navigate("/dashboard");
         }
-        
+
         setFormdata({ email: "", password: "" });
       } else {
         toast.error(res.data.message || "Invalid credentials");
@@ -83,7 +84,10 @@ const Login = () => {
       <div className="w-full max-w-md animate-fade-in-up">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Welcome back</h1>
+          <div className="flex justify-center mb-4">
+            <Logo to="/" iconOnly size="lg" />
+          </div>
+          <h1 className="text-3xl font-semibold text-gray-900 dark:text-white">Welcome back</h1>
           <p className="text-gray-500 dark:text-gray-400 mt-2">Please enter your details to sign in</p>
         </div>
 
@@ -133,7 +137,7 @@ const Login = () => {
               </Link>
             </div>
 
-            <button 
+            <button
               type="submit"
               disabled={loading}
               className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-70 disabled:hover:bg-blue-600 text-white py-3.5 rounded-xl font-semibold shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:transform-none"

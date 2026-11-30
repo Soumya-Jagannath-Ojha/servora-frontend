@@ -10,7 +10,7 @@ const AcceptInvite = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  
+
   // Registration requirement info (from 202 status)
   const [requiresReg, setRequiresReg] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
@@ -39,7 +39,7 @@ const AcceptInvite = () => {
       } catch (err) {
         console.error(err);
         const resData = err.response?.data;
-        
+
         // Check if backend returned 202 (requires registration)
         if (err.response?.status === 202 || resData?.data?.requiresRegistration) {
           setRequiresReg(true);
@@ -66,7 +66,7 @@ const AcceptInvite = () => {
 
       <div className="w-full max-w-md z-10 animate-fade-in-up">
         <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-gray-100 dark:border-white/5 rounded-[32px] p-8 md:p-10 shadow-2xl text-center">
-          
+
           {loading && (
             <div className="space-y-6 py-6">
               <Loader2 className="animate-spin text-blue-500 mx-auto" size={48} />
@@ -87,11 +87,11 @@ const AcceptInvite = () => {
               <div>
                 <h2 className="text-2xl font-black">You're Invited!</h2>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                  You have been invited to join <span className="font-bold text-gray-900 dark:text-white">{workspaceName}</span>.
+                  You have been invited to join <span className="font-semibold text-gray-900 dark:text-white">{workspaceName}</span>.
                 </p>
                 <div className="mt-4 p-4 bg-blue-500/5 rounded-2xl border border-blue-500/10">
-                  <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">Invitation Email</p>
-                  <p className="text-sm font-bold text-blue-500 mt-1">{inviteEmail}</p>
+                  <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">Invitation Email</p>
+                  <p className="text-sm font-semibold text-blue-500 mt-1">{inviteEmail}</p>
                 </div>
               </div>
 
@@ -102,9 +102,9 @@ const AcceptInvite = () => {
                 <span>Setup Your Profile</span>
                 <ArrowRight size={16} />
               </Link>
-              
+
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                Already have an account? <Link to={`/login?email=${encodeURIComponent(inviteEmail)}`} className="text-blue-500 font-bold hover:underline">Log in</Link>
+                Already have an account? <Link to={`/login?email=${encodeURIComponent(inviteEmail)}`} className="text-blue-500 font-semibold hover:underline">Log in</Link>
               </p>
             </div>
           )}
@@ -119,7 +119,7 @@ const AcceptInvite = () => {
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                   You have successfully joined the workspace.
                 </p>
-                
+
                 <div className="mt-6">
                   <button
                     onClick={() => {
@@ -149,13 +149,13 @@ const AcceptInvite = () => {
               <div className="pt-4 flex flex-col gap-2">
                 <Link
                   to="/login"
-                  className="w-full py-3.5 bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-900 dark:text-white font-bold rounded-2xl transition-all active:scale-95 text-xs uppercase flex items-center justify-center border border-gray-100 dark:border-white/5"
+                  className="w-full py-3.5 bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-900 dark:text-white font-semibold rounded-2xl transition-all active:scale-95 text-xs uppercase flex items-center justify-center border border-gray-100 dark:border-white/5"
                 >
                   Go to Login
                 </Link>
                 <Link
                   to="/"
-                  className="text-xs text-blue-500 font-bold hover:underline"
+                  className="text-xs text-blue-500 font-semibold hover:underline"
                 >
                   Back to Home
                 </Link>

@@ -7,10 +7,10 @@
 // ═══════════════════════════════════════════════════════════════════════════
 const colors = {
   // ── Brand Colors ──────────────────────────────────────────
-  primary:          "#ef476f",   // Main blue — buttons, links, active states
-  "primary-hover":  "#ee0335",   // Darker blue on hover
-  accent:           "#ef476f",   // Accent orange — logo, CTA button
-  "accent-hover":   "#ee0335",   // Lighter orange on hover
+  primary:          "#3b82f6",   // Main blue — buttons, links, active states (matching logo blue-500)
+  "primary-hover":  "#2563eb",   // Darker blue on hover (blue-600)
+  accent:           "#2563eb",   // Accent blue — CTA button, highlights
+  "accent-hover":   "#1d4ed8",   // Darker blue on hover (blue-700)
 
   // ── Semantic / Status Colors ───────────────────────────────
   "success-green":  "#10b981",   // Green — completed, on-track
