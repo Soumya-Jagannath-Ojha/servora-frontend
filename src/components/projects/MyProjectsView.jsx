@@ -6,6 +6,7 @@ import ProjectsTableView from "./ProjectsTableView";
 import CreateProjectModal from "./CreateProjectModal";
 import ProjectDetailsModal from "./ProjectDetailsModal";
 import { ProjectsGridSkeleton, TableRowsSkeleton } from "../common/Skeletons";
+import Pagination from "../common/Pagination";
 
 const STATUS_OPTIONS = ["All", "Active", "Inactive", "Archived", "Completed", "On Hold"];
 
@@ -57,7 +58,7 @@ const avatarUrls = [
 
 const MyProjectsView = () => {
   const dispatch = useDispatch();
-  const { projects = [], availableCategories = [], loading = false } = useSelector((state) => state.projects || {});
+  const { projects = [], pagination = {}, availableCategories = [], loading = false } = useSelector((state) => state.projects || {});
 
   const [viewType, setViewType] = useState("grid"); // "grid" or "list"
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -65,14 +66,15 @@ const MyProjectsView = () => {
   const [projectToEdit, setProjectToEdit] = useState(null);
   const [statusFilter, setStatusFilter] = useState("All");
   const [categoryFilter, setCategoryFilter] = useState("All");
+  const [page, setPage] = useState(1);
   const [openDropdown, setOpenDropdown] = useState(null); // "status" | "category" | null
   const filterContainerRef = useRef(null);
 
   const categoryOptions = ["All", ...availableCategories];
 
   useEffect(() => {
-    dispatch(fetchProjects({ status: statusFilter, category: categoryFilter }));
-  }, [dispatch, statusFilter, categoryFilter]);
+    dispatch(fetchProjects({ status: statusFilter, category: categoryFilter, page, limit: 9 }));
+  }, [dispatch, statusFilter, categoryFilter, page]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -165,6 +167,7 @@ const MyProjectsView = () => {
               onToggle={() => setOpenDropdown(openDropdown === "status" ? null : "status")}
               onSelect={(option) => {
                 setStatusFilter(option);
+                setPage(1);
                 setOpenDropdown(null);
               }}
             />
@@ -176,6 +179,7 @@ const MyProjectsView = () => {
               onToggle={() => setOpenDropdown(openDropdown === "category" ? null : "category")}
               onSelect={(option) => {
                 setCategoryFilter(option);
+                setPage(1);
                 setOpenDropdown(null);
               }}
             />
@@ -251,6 +255,7 @@ const MyProjectsView = () => {
               onClick={() => {
                 setStatusFilter("All");
                 setCategoryFilter("All");
+                setPage(1);
               }}
               className="mt-4 px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-semibold rounded-xl hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors"
             >
@@ -260,6 +265,10 @@ const MyProjectsView = () => {
         </div>
       )}
 
+      {!loading && displayProjects.length > 0 && (
+        <Pagination pagination={pagination} onPageChange={(newPage) => setPage(newPage)} />
+      )}
+
       {/* Modular Project Creation Modal */}
       <CreateProjectModal
         isOpen={createModalOpen}
@@ -267,7 +276,7 @@ const MyProjectsView = () => {
           setCreateModalOpen(false);
           setProjectToEdit(null);
         }}
-        onSubmitSuccess={() => dispatch(fetchProjects({ status: statusFilter, category: categoryFilter }))}
+        onSubmitSuccess={() => dispatch(fetchProjects({ status: statusFilter, category: categoryFilter, page, limit: 9 }))}
         projectToEdit={projectToEdit}
       />
 

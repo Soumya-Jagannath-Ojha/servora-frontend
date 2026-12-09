@@ -19,6 +19,59 @@ export const fetchTasks = createAsyncThunk(
   }
 );
 
+// Fetch tasks for all projects in a single paginated API call
+export const fetchAllProjectTasks = createAsyncThunk(
+  "tasks/fetchAllProjectTasks",
+  async (filters = {}, { rejectWithValue }) => {
+    try {
+      const params = {};
+      if (filters?.page) params.page = filters.page;
+      if (filters?.limit) params.limit = filters.limit;
+      if (filters?.search?.trim()) params.search = filters.search.trim();
+      if (filters?.projectId && filters.projectId !== "ALL") params.projectId = filters.projectId;
+      if (filters?.status && filters.status !== "All") params.status = filters.status;
+
+      const response = await axios.get(`${apiUrl}/api/v1/projects/tasks/all`, {
+        params,
+        withCredentials: true,
+      });
+      const data = response.data?.data;
+      const tasks = Array.isArray(data) ? data : (data?.tasks || []);
+      const pagination = Array.isArray(data)
+        ? {
+            total: tasks.length,
+            page: 1,
+            limit: tasks.length || 10,
+            totalPages: 1,
+            hasNextPage: false,
+            hasPrevPage: false,
+          }
+        : (data?.pagination || {
+            total: tasks.length,
+            page: 1,
+            limit: 10,
+            totalPages: 1,
+            hasNextPage: false,
+            hasPrevPage: false,
+          });
+
+      const map = {};
+      for (const task of tasks) {
+        const pid = typeof task.project === "object" ? task.project?._id : task.project;
+        if (pid) {
+          if (!map[pid]) map[pid] = [];
+          map[pid].push(task);
+        }
+      }
+      return { tasks, tasksByProject: map, pagination };
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || "Failed to fetch project tasks"
+      );
+    }
+  }
+);
+
 // Create a task
 export const createTask = createAsyncThunk(
   "tasks/createTask",
@@ -27,7 +80,7 @@ export const createTask = createAsyncThunk(
       const response = await axios.post(`${apiUrl}/api/v1/projects/${projectId}/tasks`, taskData, {
         withCredentials: true,
       });
-      return response.data?.data;
+      return { projectId, task: response.data?.data };
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to create task"
@@ -41,7 +94,7 @@ export const fetchTaskDetails = createAsyncThunk(
   "tasks/fetchTaskDetails",
   async ({ projectId, taskId }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}`, {
+      const response = await axios.get(`${apiUrl}/api/v1/projects/${projectId}/tasks/${taskId}`, {
         withCredentials: true,
       });
       return response.data?.data;
@@ -58,10 +111,10 @@ export const updateTask = createAsyncThunk(
   "tasks/updateTask",
   async ({ projectId, taskId, taskData }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}`, taskData, {
+      const response = await axios.put(`${apiUrl}/api/v1/projects/${projectId}/tasks/${taskId}`, taskData, {
         withCredentials: true,
       });
-      return response.data?.data;
+      return { projectId, task: response.data?.data };
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to update task"
@@ -75,10 +128,10 @@ export const deleteTask = createAsyncThunk(
   "tasks/deleteTask",
   async ({ projectId, taskId }, { rejectWithValue }) => {
     try {
-      await axios.delete(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}`, {
+      await axios.delete(`${apiUrl}/api/v1/projects/${projectId}/tasks/${taskId}`, {
         withCredentials: true,
       });
-      return taskId; // return id to remove from state
+      return { projectId, taskId };
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to delete task"
@@ -144,7 +197,7 @@ export const createSubtask = createAsyncThunk(
   "tasks/createSubtask",
   async ({ projectId, taskId, subtaskData }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${apiUrl}/api/v1/projects/${projectId}/tasks/t/${taskId}/subtasks`, subtaskData, {
+      const response = await axios.post(`${apiUrl}/api/v1/projects/${projectId}/tasks/${taskId}/subtasks`, subtaskData, {
         withCredentials: true,
       });
       return { taskId, subtask: response.data?.data };
@@ -159,12 +212,12 @@ export const createSubtask = createAsyncThunk(
 // Update subtask
 export const updateSubtask = createAsyncThunk(
   "tasks/updateSubtask",
-  async ({ projectId, subTaskId, subtaskData }, { rejectWithValue }) => {
+  async ({ projectId, taskId, subTaskId, subtaskData }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${apiUrl}/api/v1/projects/${projectId}/tasks/st/${subTaskId}`, subtaskData, {
+      const response = await axios.put(`${apiUrl}/api/v1/projects/${projectId}/tasks/${taskId}/subtasks/${subTaskId}`, subtaskData, {
         withCredentials: true,
       });
-      return response.data?.data;
+      return { taskId, subtask: response.data?.data };
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to update subtask"
@@ -178,7 +231,7 @@ export const deleteSubtask = createAsyncThunk(
   "tasks/deleteSubtask",
   async ({ projectId, subTaskId, taskId }, { rejectWithValue }) => {
     try {
-      await axios.delete(`${apiUrl}/api/v1/projects/${projectId}/tasks/st/${subTaskId}`, {
+      await axios.delete(`${apiUrl}/api/v1/projects/${projectId}/tasks/${taskId}/subtasks/${subTaskId}`, {
         withCredentials: true,
       });
       return { taskId, subTaskId };
@@ -192,7 +245,18 @@ export const deleteSubtask = createAsyncThunk(
 
 const initialState = {
   tasks: [],
+  tasksByProject: {}, // Maps projectId to array of tasks
+  pagination: {
+    total: 0,
+    page: 1,
+    limit: 10,
+    totalPages: 1,
+    hasNextPage: false,
+    hasPrevPage: false,
+  },
   subtasksMap: {}, // Maps taskId to array of subtasks
+  selectedTaskDetails: null,
+  detailsLoading: false,
   loading: false,
   error: null,
 };
@@ -203,7 +267,11 @@ const taskSlice = createSlice({
   reducers: {
     clearTasks: (state) => {
       state.tasks = [];
+      state.tasksByProject = {};
+      state.pagination = initialState.pagination;
       state.subtasksMap = {};
+      state.selectedTaskDetails = null;
+      state.detailsLoading = false;
       state.loading = false;
       state.error = null;
     },
@@ -218,10 +286,44 @@ const taskSlice = createSlice({
       .addCase(fetchTasks.fulfilled, (state, action) => {
         state.loading = false;
         state.tasks = action.payload;
+        if (action.meta.arg) {
+          state.tasksByProject[action.meta.arg] = action.payload;
+        }
       })
       .addCase(fetchTasks.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      // fetchAllProjectTasks
+      .addCase(fetchAllProjectTasks.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchAllProjectTasks.fulfilled, (state, action) => {
+        state.loading = false;
+        state.tasks = action.payload?.tasks || [];
+        state.tasksByProject = action.payload?.tasksByProject || {};
+        if (action.payload?.pagination) {
+          state.pagination = action.payload.pagination;
+        }
+      })
+      .addCase(fetchAllProjectTasks.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      // fetchTaskDetails
+      .addCase(fetchTaskDetails.pending, (state) => {
+        state.detailsLoading = true;
+      })
+      .addCase(fetchTaskDetails.fulfilled, (state, action) => {
+        state.detailsLoading = false;
+        state.selectedTaskDetails = action.payload;
+        if (action.payload?._id && Array.isArray(action.payload.subtasks)) {
+          state.subtasksMap[action.payload._id] = action.payload.subtasks;
+        }
+      })
+      .addCase(fetchTaskDetails.rejected, (state) => {
+        state.detailsLoading = false;
       })
       // createTask
       .addCase(createTask.pending, (state) => {
@@ -230,8 +332,15 @@ const taskSlice = createSlice({
       })
       .addCase(createTask.fulfilled, (state, action) => {
         state.loading = false;
-        if (action.payload) {
-          state.tasks.push(action.payload);
+        const { projectId, task } = action.payload || {};
+        if (task) {
+          state.tasks.push(task);
+          if (projectId) {
+            if (!state.tasksByProject[projectId]) {
+              state.tasksByProject[projectId] = [];
+            }
+            state.tasksByProject[projectId].push(task);
+          }
         }
       })
       .addCase(createTask.rejected, (state, action) => {
@@ -239,16 +348,22 @@ const taskSlice = createSlice({
         state.error = action.payload;
       })
       // updateTask
-      .addCase(updateTask.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
       .addCase(updateTask.fulfilled, (state, action) => {
         state.loading = false;
-        if (action.payload) {
-          const index = state.tasks.findIndex(t => t._id === action.payload._id);
+        const { projectId, task } = action.payload || {};
+        if (task) {
+          const index = state.tasks.findIndex(t => t._id === task._id);
           if (index !== -1) {
-            state.tasks[index] = action.payload;
+            state.tasks[index] = task;
+          }
+          if (projectId && state.tasksByProject[projectId]) {
+            const pIdx = state.tasksByProject[projectId].findIndex(t => t._id === task._id);
+            if (pIdx !== -1) {
+              state.tasksByProject[projectId][pIdx] = task;
+            }
+          }
+          if (state.selectedTaskDetails?._id === task._id) {
+            state.selectedTaskDetails = { ...state.selectedTaskDetails, ...task };
           }
         }
       })
@@ -263,8 +378,12 @@ const taskSlice = createSlice({
       })
       .addCase(deleteTask.fulfilled, (state, action) => {
         state.loading = false;
-        state.tasks = state.tasks.filter(t => t._id !== action.payload);
-        delete state.subtasksMap[action.payload];
+        const { projectId, taskId } = action.payload;
+        state.tasks = state.tasks.filter(t => t._id !== taskId);
+        if (projectId && state.tasksByProject[projectId]) {
+          state.tasksByProject[projectId] = state.tasksByProject[projectId].filter(t => t._id !== taskId);
+        }
+        delete state.subtasksMap[taskId];
       })
       .addCase(deleteTask.rejected, (state, action) => {
         state.loading = false;
@@ -302,14 +421,11 @@ const taskSlice = createSlice({
       })
       // updateSubtask
       .addCase(updateSubtask.fulfilled, (state, action) => {
-        if (action.payload) {
-          const subtask = action.payload;
-          const parentId = subtask.parentTaskId || subtask.parentTask; // Depending on backend
-          if (parentId && state.subtasksMap[parentId]) {
-            const index = state.subtasksMap[parentId].findIndex(st => st._id === subtask._id);
-            if (index !== -1) {
-              state.subtasksMap[parentId][index] = subtask;
-            }
+        const { taskId, subtask } = action.payload || {};
+        if (subtask && taskId && state.subtasksMap[taskId]) {
+          const index = state.subtasksMap[taskId].findIndex(st => st._id === subtask._id);
+          if (index !== -1) {
+            state.subtasksMap[taskId][index] = subtask;
           }
         }
       })

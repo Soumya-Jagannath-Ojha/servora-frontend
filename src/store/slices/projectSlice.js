@@ -13,11 +13,41 @@ export const fetchProjects = createAsyncThunk(
       if (filters?.category && filters.category !== "All") {
         params.category = filters.category;
       }
+      if (filters?.page) {
+        params.page = filters.page;
+      }
+      if (filters?.limit) {
+        params.limit = filters.limit;
+      }
       const response = await axios.get(`${apiUrl}/api/v1/projects`, {
         params,
         withCredentials: true,
       });
-      return response.data?.data || [];
+      const data = response.data?.data;
+      if (Array.isArray(data)) {
+        return {
+          projects: data,
+          pagination: {
+            total: data.length,
+            page: 1,
+            limit: data.length || 9,
+            totalPages: 1,
+            hasNextPage: false,
+            hasPrevPage: false,
+          },
+        };
+      }
+      return {
+        projects: data?.projects || [],
+        pagination: data?.pagination || {
+          total: 0,
+          page: 1,
+          limit: 9,
+          totalPages: 1,
+          hasNextPage: false,
+          hasPrevPage: false,
+        },
+      };
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to fetch projects"
@@ -71,6 +101,14 @@ const extractCategories = (items) => {
 
 const initialState = {
   projects: [],
+  pagination: {
+    total: 0,
+    page: 1,
+    limit: 9,
+    totalPages: 1,
+    hasNextPage: false,
+    hasPrevPage: false,
+  },
   availableCategories: [],
   loading: false,
   error: null,
@@ -83,6 +121,7 @@ const projectSlice = createSlice({
   reducers: {
     clearProjects: (state) => {
       state.projects = [];
+      state.pagination = initialState.pagination;
       state.availableCategories = [];
       state.loading = false;
       state.error = null;
@@ -97,9 +136,13 @@ const projectSlice = createSlice({
       })
       .addCase(fetchProjects.fulfilled, (state, action) => {
         state.loading = false;
-        state.projects = action.payload;
+        const projects = action.payload?.projects || [];
+        state.projects = projects;
+        if (action.payload?.pagination) {
+          state.pagination = action.payload.pagination;
+        }
         state.loaded = true;
-        const extracted = extractCategories(action.payload);
+        const extracted = extractCategories(projects);
         const args = action.meta.arg || {};
         const isUnfiltered =
           (!args.status || args.status === "All") &&
