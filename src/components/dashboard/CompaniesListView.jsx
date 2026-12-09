@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { apiUrl } from "../../utils/config";
+import { TableRowsSkeleton } from "../common/Skeletons";
 
 const CompaniesListView = () => {
   const [companies, setCompanies] = React.useState([]);
@@ -281,9 +282,7 @@ const CompaniesListView = () => {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-20">
-          <div className="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
-        </div>
+        <TableRowsSkeleton rows={5} />
       ) : (
         <div className="space-y-6">
           <div className="glass-card rounded-[32px] overflow-hidden border border-gray-100 dark:border-white/5">

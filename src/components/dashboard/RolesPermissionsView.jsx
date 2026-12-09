@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { apiUrl } from "../../utils/config";
+import { CardsGridSkeleton, TableRowsSkeleton } from "../common/Skeletons";
 
 const RolesPermissionsView = () => {
   const [subTab, setSubTab] = React.useState("roles"); // "roles" or "users"
@@ -170,9 +171,11 @@ const RolesPermissionsView = () => {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-20">
-          <div className="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
-        </div>
+        subTab === "roles" ? (
+          <CardsGridSkeleton count={6} />
+        ) : (
+          <TableRowsSkeleton rows={5} />
+        )
       ) : subTab === "roles" ? (
         /* --- Roles List View --- */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchNotes, createNote, updateNote, deleteNote } from "../../store/slices/noteSlice";
+import { CardsGridSkeleton } from "../common/Skeletons";
 
 const NotesView = () => {
   const dispatch = useDispatch();
@@ -87,9 +88,7 @@ const NotesView = () => {
           <p className="text-xs text-center max-w-xs mt-1 text-gray-400">Please select a project to view its notes.</p>
         </div>
       ) : loading && notes.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-gray-400">
-          <div className="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
-        </div>
+        <CardsGridSkeleton count={6} />
       ) : notes.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-gray-400 border border-dashed border-gray-100 dark:border-white/5 rounded-3xl">
           <span className="material-symbols-outlined text-6xl mb-4 animate-float">description</span>

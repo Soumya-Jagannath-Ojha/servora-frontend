@@ -126,11 +126,11 @@
   @keyframes scale-in {
     from {
       opacity: 0;
-      transform: scale(0.8);
+      transform: scale(0.95) translateY(8px);
     }
     to {
       opacity: 1;
-      transform: scale(1);
+      transform: scale(1) translateY(0);
     }
   }
 
@@ -181,7 +181,7 @@
   }
 
   .animate-scale-in {
-    animation: scale-in 0.5s ease-out forwards;
+    animation: scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-float {

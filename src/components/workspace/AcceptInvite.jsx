@@ -68,14 +68,13 @@ const AcceptInvite = () => {
         <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-gray-100 dark:border-white/5 rounded-[32px] p-8 md:p-10 shadow-2xl text-center">
 
           {loading && (
-            <div className="space-y-6 py-6">
-              <Loader2 className="animate-spin text-blue-500 mx-auto" size={48} />
-              <div>
-                <h2 className="text-xl font-black">Joining Workspace</h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                  Please wait while we verify your invitation...
-                </p>
+            <div className="space-y-6 py-4">
+              <div className="w-16 h-16 rounded-3xl skeleton mx-auto" />
+              <div className="space-y-2.5 flex flex-col items-center">
+                <div className="h-6 w-44 rounded-lg skeleton" />
+                <div className="h-4 w-64 rounded-lg skeleton" />
               </div>
+              <div className="h-11 w-full rounded-2xl skeleton" />
             </div>
           )}
 

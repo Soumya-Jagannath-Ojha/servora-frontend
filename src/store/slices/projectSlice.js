@@ -4,9 +4,17 @@ import { apiUrl } from "../../utils/config";
 
 export const fetchProjects = createAsyncThunk(
   "projects/fetchProjects",
-  async (_, { rejectWithValue }) => {
+  async (filters = {}, { rejectWithValue }) => {
     try {
+      const params = {};
+      if (filters?.status && filters.status !== "All") {
+        params.status = filters.status;
+      }
+      if (filters?.category && filters.category !== "All") {
+        params.category = filters.category;
+      }
       const response = await axios.get(`${apiUrl}/api/v1/projects`, {
+        params,
         withCredentials: true,
       });
       return response.data?.data || [];
@@ -50,8 +58,20 @@ export const updateProject = createAsyncThunk(
   }
 );
 
+const extractCategories = (items) => {
+  const set = new Set();
+  for (const item of items) {
+    const p = item.project || item;
+    if (p?.projectType && typeof p.projectType === "string" && p.projectType.trim()) {
+      set.add(p.projectType.trim());
+    }
+  }
+  return Array.from(set).sort((a, b) => a.localeCompare(b));
+};
+
 const initialState = {
   projects: [],
+  availableCategories: [],
   loading: false,
   error: null,
   loaded: false,
@@ -63,6 +83,7 @@ const projectSlice = createSlice({
   reducers: {
     clearProjects: (state) => {
       state.projects = [];
+      state.availableCategories = [];
       state.loading = false;
       state.error = null;
       state.loaded = false;
@@ -78,6 +99,18 @@ const projectSlice = createSlice({
         state.loading = false;
         state.projects = action.payload;
         state.loaded = true;
+        const extracted = extractCategories(action.payload);
+        const args = action.meta.arg || {};
+        const isUnfiltered =
+          (!args.status || args.status === "All") &&
+          (!args.category || args.category === "All");
+        if (isUnfiltered) {
+          state.availableCategories = extracted;
+        } else {
+          state.availableCategories = Array.from(
+            new Set([...state.availableCategories, ...extracted])
+          ).sort((a, b) => a.localeCompare(b));
+        }
       })
       .addCase(fetchProjects.rejected, (state, action) => {
         state.loading = false;

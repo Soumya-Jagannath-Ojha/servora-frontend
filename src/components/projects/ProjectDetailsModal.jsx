@@ -1,7 +1,18 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 const ProjectDetailsModal = ({ project, onClose, onEdit }) => {
+  const [isEntered, setIsEntered] = useState(false);
+
+  useEffect(() => {
+    if (!project) {
+      setIsEntered(false);
+      return;
+    }
+    const frame = requestAnimationFrame(() => setIsEntered(true));
+    return () => cancelAnimationFrame(frame);
+  }, [project]);
+
   if (!project) return null;
 
   // Retrieve raw project values from the Redux mapped project
@@ -9,12 +20,20 @@ const ProjectDetailsModal = ({ project, onClose, onEdit }) => {
   const p = project.rawProject || project;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm font-sans">
+    <div
+      className={`fixed inset-0 z-[100] flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm font-sans transition-opacity duration-200 ease-out ${
+        isEntered ? "opacity-100" : "opacity-0"
+      }`}
+    >
       {/* Backdrop click handler */}
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Container */}
-      <div className="w-full max-w-3xl max-h-[90vh] bg-white dark:bg-[#121124] rounded-[32px] border border-gray-100 dark:border-white/5 shadow-2xl animate-scale-in relative z-10 my-auto flex flex-col overflow-hidden">
+      <div
+        className={`w-full max-w-3xl max-h-[90vh] bg-white dark:bg-[#121124] rounded-[32px] border border-gray-100 dark:border-white/5 shadow-2xl relative z-10 my-auto flex flex-col overflow-hidden transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+          isEntered ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-3"
+        }`}
+      >
 
         {/* Modal Header */}
         <div className="flex justify-between items-start border-b border-gray-100 dark:border-white/5 pb-5 px-8 pt-8 shrink-0">

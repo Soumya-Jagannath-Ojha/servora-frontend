@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Mail, Phone, Building2 } from 'lucide-react'
 import PageTransition from '../../animation/PageTransition'
 
 function ContactPage() {
@@ -10,9 +11,23 @@ function ContactPage() {
   }
 
   const contactMethods = [
-    { icon: '📧', label: 'Email', value: 'hello@pmms.io' },
-    { icon: '📞', label: 'Phone', value: '+1 (555) 123-4567' },
-    { icon: '📍', label: 'Office', value: '123 Innovation Blvd, San Francisco' },
+    {
+      icon: Mail,
+      label: 'Email',
+      value: 'soumyajagannathojha@gmail.com',
+      href: 'mailto:soumyajagannathojha@gmail.com',
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: '9827899357',
+      href: 'tel:9827899357',
+    },
+    {
+      icon: Building2,
+      label: 'Office',
+      value: 'India',
+    },
   ]
 
   return (
@@ -29,20 +44,27 @@ function ContactPage() {
 
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
           <div className="space-y-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-            {contactMethods.map((m) => (
-              <div
-                key={m.label}
-                className="flex items-center gap-4 p-6 rounded-2xl bg-white dark:bg-gray-800/80 border border-gray-200/80 dark:border-white/10 shadow-sm hover:shadow-lg transition-all"
-              >
-                <div className="w-14 h-14 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-2xl">
-                  {m.icon}
-                </div>
-                <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">{m.label}</p>
-                  <p className="font-medium text-gray-900 dark:text-white">{m.value}</p>
-                </div>
-              </div>
-            ))}
+            {contactMethods.map((m) => {
+              const Icon = m.icon
+              const Wrapper = m.href ? 'a' : 'div'
+              return (
+                <Wrapper
+                  key={m.label}
+                  href={m.href}
+                  className="flex items-center gap-4 p-6 rounded-2xl bg-white dark:bg-gray-800/80 border border-gray-200/80 dark:border-white/10 shadow-sm hover:shadow-lg transition-all group"
+                >
+                  <div className="w-14 h-14 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center transition-colors group-hover:bg-blue-600 group-hover:text-white shrink-0">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{m.label}</p>
+                    <p className="font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      {m.value}
+                    </p>
+                  </div>
+                </Wrapper>
+              )
+            })}
           </div>
 
           <div

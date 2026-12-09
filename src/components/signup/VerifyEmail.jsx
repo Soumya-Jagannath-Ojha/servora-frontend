@@ -72,10 +72,10 @@ const VerifyEmail = () => {
           {(status === "success" || status === "error") && message}
         </p>
 
-        {/* Button / Loader */}
+        {/* Button / Skeleton */}
         {status === "verifying" ? (
-          <div className="flex justify-center">
-            <div className="h-10 w-10 border-4 border-blue-300 border-t-blue-600 rounded-full animate-spin" />
+          <div className="space-y-3">
+            <div className="h-12 w-full rounded-xl skeleton" />
           </div>
         ) : (
           <button

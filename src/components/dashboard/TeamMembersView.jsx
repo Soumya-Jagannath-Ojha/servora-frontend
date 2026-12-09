@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { Loader2, Plus, Mail, Shield, UserX, UserCheck, RefreshCw, X, ChevronDown } from "lucide-react";
 import { formatDate } from "../../utils/date";
 import { apiUrl } from "../../utils/config";
+import { TableRowsSkeleton } from "../common/Skeletons";
 
 const TeamMembersView = () => {
   const [activeTab, setActiveTab] = useState("members"); // members | invites
@@ -264,10 +265,7 @@ const TeamMembersView = () => {
       {/* Content */}
       <div className="glass-card p-4 sm:p-6 md:p-8 rounded-[20px] sm:rounded-[32px] overflow-hidden">
         {loading && (activeTab === "members" ? members.length === 0 : invites.length === 0) ? (
-          <div className="flex flex-col items-center justify-center py-20 text-gray-400">
-            <Loader2 className="animate-spin text-blue-500 mb-4" size={36} />
-            <p className="text-sm font-semibold">Loading records...</p>
-          </div>
+          <TableRowsSkeleton rows={5} />
         ) : (
           <>
             {activeTab === "members" && (

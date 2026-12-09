@@ -1,10 +1,53 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchProjects } from "../../store/slices/projectSlice";
 import ProjectCard from "./ProjectCard";
 import ProjectsTableView from "./ProjectsTableView";
 import CreateProjectModal from "./CreateProjectModal";
 import ProjectDetailsModal from "./ProjectDetailsModal";
+import { ProjectsGridSkeleton, TableRowsSkeleton } from "../common/Skeletons";
+
+const STATUS_OPTIONS = ["All", "Active", "Inactive", "Archived", "Completed", "On Hold"];
+
+const FilterDropdown = ({ label, value, options, isOpen, onToggle, onSelect }) => (
+  <div className="relative">
+    <button
+      type="button"
+      onClick={onToggle}
+      className={`w-full flex items-center justify-between gap-2 px-4 h-11 bg-white dark:bg-white/5 border rounded-xl text-xs font-semibold transition-all shadow-sm ${
+        value !== "All"
+          ? "border-blue-500/40 text-blue-600 dark:text-blue-400"
+          : "border-gray-100 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10"
+      }`}
+    >
+      <span className="truncate">{label}: {value}</span>
+      <span className={`material-symbols-outlined text-sm transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}>
+        expand_more
+      </span>
+    </button>
+    {isOpen && (
+      <div className="absolute right-0 mt-2 w-48 py-1.5 bg-white dark:bg-[#131224] border border-gray-100 dark:border-white/10 rounded-2xl shadow-xl shadow-gray-200/60 dark:shadow-black/60 z-30 max-h-60 overflow-y-auto custom-scrollbar">
+        {options.map((option) => (
+          <button
+            key={option}
+            type="button"
+            onClick={() => onSelect(option)}
+            className={`w-full text-left px-4 py-2 text-xs font-semibold flex items-center justify-between transition-colors ${
+              value === option
+                ? "bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
+            }`}
+          >
+            <span className="truncate">{option}</span>
+            {value === option && (
+              <span className="material-symbols-outlined text-sm">check</span>
+            )}
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+);
 
 const avatarUrls = [
   "https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=880&auto=format&fit=crop",
@@ -14,16 +57,32 @@ const avatarUrls = [
 
 const MyProjectsView = () => {
   const dispatch = useDispatch();
-  const { projects = [], loading = false } = useSelector((state) => state.projects || {});
+  const { projects = [], availableCategories = [], loading = false } = useSelector((state) => state.projects || {});
 
   const [viewType, setViewType] = useState("grid"); // "grid" or "list"
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectToEdit, setProjectToEdit] = useState(null);
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [categoryFilter, setCategoryFilter] = useState("All");
+  const [openDropdown, setOpenDropdown] = useState(null); // "status" | "category" | null
+  const filterContainerRef = useRef(null);
+
+  const categoryOptions = ["All", ...availableCategories];
 
   useEffect(() => {
-    dispatch(fetchProjects());
-  }, [dispatch]);
+    dispatch(fetchProjects({ status: statusFilter, category: categoryFilter }));
+  }, [dispatch, statusFilter, categoryFilter]);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (filterContainerRef.current && !filterContainerRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   // Map real projects to the structure the card/table component expects
   const displayProjects = projects.length > 0 ? projects.map((item, index) => {
@@ -61,15 +120,6 @@ const MyProjectsView = () => {
     };
   }) : [];
 
-  if (loading && projects.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 text-gray-400">
-        <div className="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-widest animate-pulse">Loading Projects...</p>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -78,7 +128,9 @@ const MyProjectsView = () => {
             <h2 className="text-2xl md:text-3xl font-semibold dark:text-white tracking-tight">My Projects</h2>
             <div className="flex items-center gap-2 mt-1">
               <span className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-              <p className="text-[11px] text-gray-500 font-semibold">{displayProjects.length} Active Projects</p>
+              <p className="text-[11px] text-gray-500 font-semibold">
+                {displayProjects.length} {statusFilter !== "All" ? `${statusFilter} ` : ""}Projects
+              </p>
             </div>
           </div>
           <div className="flex sm:hidden bg-gray-100 dark:bg-white/5 p-1 rounded-xl h-10 items-center">
@@ -104,15 +156,29 @@ const MyProjectsView = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-start sm:justify-end">
-          <div className="grid grid-cols-2 sm:flex gap-3 w-full sm:w-auto">
-            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
-              <span>Status: All</span>
-              <span className="material-symbols-outlined text-sm">expand_more</span>
-            </button>
-            <button className="flex items-center justify-between px-4 h-11 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 transition-all shadow-sm">
-              <span>Category: All</span>
-              <span className="material-symbols-outlined text-sm">expand_more</span>
-            </button>
+          <div ref={filterContainerRef} className="grid grid-cols-2 sm:flex gap-3 w-full sm:w-auto">
+            <FilterDropdown
+              label="Status"
+              value={statusFilter}
+              options={STATUS_OPTIONS}
+              isOpen={openDropdown === "status"}
+              onToggle={() => setOpenDropdown(openDropdown === "status" ? null : "status")}
+              onSelect={(option) => {
+                setStatusFilter(option);
+                setOpenDropdown(null);
+              }}
+            />
+            <FilterDropdown
+              label="Category"
+              value={categoryFilter}
+              options={categoryOptions}
+              isOpen={openDropdown === "category"}
+              onToggle={() => setOpenDropdown(openDropdown === "category" ? null : "category")}
+              onSelect={(option) => {
+                setCategoryFilter(option);
+                setOpenDropdown(null);
+              }}
+            />
           </div>
           <button
             onClick={() => {
@@ -147,7 +213,13 @@ const MyProjectsView = () => {
         </div>
       </div>
 
-      {displayProjects.length > 0 ? (
+      {loading ? (
+        viewType === "list" ? (
+          <TableRowsSkeleton rows={5} />
+        ) : (
+          <ProjectsGridSkeleton count={6} />
+        )
+      ) : displayProjects.length > 0 ? (
         viewType === "list" ? (
           <ProjectsTableView
             displayProjects={displayProjects}
@@ -168,7 +240,23 @@ const MyProjectsView = () => {
         <div className="flex flex-col items-center justify-center py-20 text-gray-400 border border-dashed border-gray-100 dark:border-white/5 rounded-3xl">
           <span className="material-symbols-outlined text-6xl mb-4 animate-float">folder_open</span>
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white">No Projects Found</h2>
-          <p className="text-xs text-center max-w-xs mt-1 text-gray-400">Get started by setting up a project in your workspace.</p>
+          <p className="text-xs text-center max-w-xs mt-1 text-gray-400">
+            {statusFilter !== "All" || categoryFilter !== "All"
+              ? "No projects match your current status or category filters."
+              : "Get started by setting up a project in your workspace."}
+          </p>
+          {(statusFilter !== "All" || categoryFilter !== "All") && (
+            <button
+              type="button"
+              onClick={() => {
+                setStatusFilter("All");
+                setCategoryFilter("All");
+              }}
+              className="mt-4 px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-semibold rounded-xl hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors"
+            >
+              Clear Filters
+            </button>
+          )}
         </div>
       )}
 
@@ -179,7 +267,7 @@ const MyProjectsView = () => {
           setCreateModalOpen(false);
           setProjectToEdit(null);
         }}
-        onSubmitSuccess={() => dispatch(fetchProjects())}
+        onSubmitSuccess={() => dispatch(fetchProjects({ status: statusFilter, category: categoryFilter }))}
         projectToEdit={projectToEdit}
       />
 
